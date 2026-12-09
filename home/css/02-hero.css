@@ -1,0 +1,106 @@
+/* 02 Hero · film with the message straight on it (Multiplier-like, airy, no card).
+   Centred stack: a small glass pill, the white headline in two lines, one Apple-style glass email bar with the
+   button inside, and a quiet proof line. Glass = translucent white + heavy blur + saturation + a hairline
+   highlight, the same material as the nav.
+   Motion: the frame opens upward, the film settles, then pill, headline lines, bar and proof rise in turn. */
+.s-hero { --r: 32px; --rise: cubic-bezier(.16, 1, .3, 1); }
+.s-hero__inner { max-width: var(--maxw); margin-inline: auto; padding: 4px 16px 16px; }
+.s-hero__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.s-hero__frame { position: relative; height: calc(100svh - 77px - 20px); min-height: 580px; max-height: 920px;
+  border-radius: var(--r); overflow: hidden; isolation: isolate; background: var(--ink);
+  display: flex; align-items: center; justify-content: center; padding: 24px; }
+.s-hero__video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+/* even darkening so white type reads on every scene, a touch heavier in the middle */
+.s-hero__scrim { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(70% 60% at 50% 52%, rgba(10, 20, 26, .5) 0%, rgba(10, 20, 26, .28) 70%, rgba(10, 20, 26, .2) 100%); }
+
+.s-hero__content { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; color: #fff; }
+
+/* Glass material */
+.s-hero__pill, .s-hero__form {
+  background: rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 0 0 1px rgba(255, 255, 255, .22), 0 12px 40px -12px rgba(0, 0, 0, .35); }
+
+.s-hero__pill { margin: 0; padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 500; line-height: 18px; letter-spacing: .01em; }
+
+.s-hero__title { display: flex; flex-direction: column; align-items: center; margin: 0;
+  font-size: clamp(48px, 7.4vw, 112px); font-weight: 500; letter-spacing: -0.055em; line-height: .96; color: #fff;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, .18); }
+.s-hero__title > span { display: block; white-space: nowrap; }
+.s-hero__dot { color: var(--coral); }
+
+.s-hero__form { display: flex; align-items: center; gap: 8px; width: min(440px, 100%); padding: 6px 6px 6px 22px; border-radius: 999px; margin-top: 6px; }
+.s-hero__form input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: #fff; font: 400 16px/22px var(--font); }
+.s-hero__form input::placeholder { color: rgba(255, 255, 255, .78); }
+.s-hero__form button { flex-shrink: 0; padding: 12px 20px; border: 0; border-radius: 999px; background: var(--coral); color: #fff;
+  font: 500 15px/20px var(--font); cursor: pointer; transition: transform .25s var(--rise), filter .25s; }
+.s-hero__form button:hover { transform: translateY(-1px); filter: brightness(1.05); }
+.s-hero__form:focus-within { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), inset 0 0 0 1px rgba(255, 255, 255, .5), 0 12px 40px -12px rgba(0, 0, 0, .35); }
+
+.s-hero__proof { display: inline-flex; align-items: center; gap: 8px; margin: -8px 0 0; font-size: 14px; line-height: 18px; color: rgba(255, 255, 255, .92); }
+.s-hero__proof img { width: 18px; height: 18px; }
+.s-hero__proof i { font-style: normal; opacity: .5; padding: 0 4px; }
+
+/* Intro (classes set by js/02-hero.js) */
+.s-hero.is-intro .s-hero__frame { clip-path: inset(14% 4% 0 4% round var(--r)); }
+.s-hero.is-intro .s-hero__video { transform: scale(1.06); }
+.s-hero.is-intro .s-hero__pill, .s-hero.is-intro .s-hero__title > span, .s-hero.is-intro .s-hero__form, .s-hero.is-intro .s-hero__proof {
+  opacity: 0; transform: translateY(18px); filter: blur(6px); }
+.s-hero.is-ready .s-hero__frame { clip-path: inset(0 0 0 0 round var(--r)); transition: clip-path 1.5s cubic-bezier(.7, 0, .25, 1); }
+.s-hero.is-ready .s-hero__video { transition: transform 2.6s var(--rise); }
+.s-hero.is-ready .s-hero__pill, .s-hero.is-ready .s-hero__title > span, .s-hero.is-ready .s-hero__form, .s-hero.is-ready .s-hero__proof {
+  transition: opacity .9s var(--rise), transform 1.1s var(--rise), filter 1s var(--rise); }
+.s-hero.is-ready .s-hero__pill { transition-delay: .8s; }
+.s-hero.is-ready .s-hero__title > span:nth-child(1) { transition-delay: .92s; }
+.s-hero.is-ready .s-hero__title > span:nth-child(2) { transition-delay: 1.06s; }
+.s-hero.is-ready .s-hero__form { transition-delay: 1.22s; }
+.s-hero.is-ready .s-hero__proof { transition-delay: 1.34s; }
+
+@media (max-width: 600px) {
+  .s-hero { --r: 22px; }
+  .s-hero__inner { padding: 4px 10px 10px; }
+  .s-hero__frame { min-height: 620px; padding: 16px; }
+  .s-hero__video { object-position: 40% 50%; }
+  .s-hero__content { gap: 22px; }
+  .s-hero__title { font-size: clamp(40px, 11.5vw, 56px); }
+  .s-hero__title > span { white-space: normal; }
+  .s-hero__form { flex-direction: column; align-items: stretch; padding: 6px; border-radius: 24px; }
+  .s-hero__form input { padding: 12px 14px; text-align: center; }
+  .s-hero__proof { flex-wrap: wrap; justify-content: center; font-size: 13px; }
+}
+
+/* Four points along the bottom of the film: white, quiet, one row; a soft shade underneath keeps them readable */
+.s-hero__points { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; list-style: none; margin: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px);
+  padding: 64px clamp(32px, 4.5vw, 64px) clamp(22px, 3.5vh, 36px);
+  background: linear-gradient(180deg, rgba(10, 20, 26, 0) 0%, rgba(10, 20, 26, .55) 100%); pointer-events: none; }
+.s-hero__points li { max-width: 260px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .28);
+  color: #fff; font-size: 14px; font-weight: 500; line-height: 20px; text-wrap: pretty; }
+.s-hero.is-intro .s-hero__points { opacity: 0; transform: translateY(12px); }
+.s-hero.is-ready .s-hero__points { transition: opacity .9s var(--rise) 1.5s, transform 1.1s var(--rise) 1.5s; }
+@media (max-width: 900px) {
+  .s-hero__points { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; padding-top: 48px; }
+  .s-hero__points li { font-size: 13px; line-height: 18px; }
+}
+@media (max-width: 600px) { .s-hero__points { display: none; } }
+@media (min-width: 601px) { .s-hero__frame { padding-bottom: clamp(120px, 16vh, 160px); } }
+/* bottom details: a touch smaller */
+.s-hero__points li { font-size: 13px; line-height: 18px; font-weight: 500; }
+@media (max-width: 900px) { .s-hero__points li { font-size: 12px; line-height: 17px; } }
+
+/* ---------- Top-left layout (Logesh's pick, 9 Dec) ----------
+   The message sits in the film's top-left corner, left-aligned; a radial shade from that corner keeps it readable.
+   The four points stay along the bottom. (Centred version: _archive/hero-centre-glass.) */
+.s-hero__frame { align-items: flex-start; justify-content: flex-start; padding: clamp(40px, 7vh, 72px) clamp(32px, 4.5vw, 64px); }
+.s-hero__content { align-items: flex-start; text-align: left; gap: 24px; }
+.s-hero__title { align-items: flex-start; font-size: clamp(44px, 5.6vw, 84px); }
+.s-hero__scrim { background: radial-gradient(90% 80% at 0% 0%, rgba(10, 20, 26, .62) 0%, rgba(10, 20, 26, .18) 60%, rgba(10, 20, 26, .08) 100%); }
+.s-hero__points li { font-size: 13px; }
+@media (max-width: 600px) {
+  .s-hero__frame { padding: 24px 18px; }
+  .s-hero__content { align-items: flex-start; text-align: left; }
+  .s-hero__form input { text-align: left; }
+  .s-hero__proof { justify-content: flex-start; }
+}

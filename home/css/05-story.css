@@ -1,0 +1,93 @@
+/* 05 Sticky story — section pins; each step = 100vh of scroll; stage wipes to the next photo; shortlist chip plays its story.
+   No progress line: the active step brightens and its body opens, the others dim to 30% with their body collapsed. */
+.s-story { --stage-h: clamp(440px, calc(100svh - 340px), 600px); position: relative; }
+.s-story__pin { display: flex; flex-direction: column; gap: clamp(32px, 5.5vh, 56px); padding-top: clamp(72px, 12vh, 160px); padding-bottom: 40px; }
+.s-story__title { width: 760px; max-width: 100%; color: var(--ink); font-size: clamp(38px, 4.45vw, 64px); font-weight: 500; letter-spacing: -0.045em; line-height: 1; }
+
+.s-story__body { display: flex; gap: 56px; }
+
+/* Steps (no line) — every change uses the shared motion tokens */
+.s-story__steps { display: flex; width: 440px; flex-shrink: 0; height: var(--stage-h); }
+.s-story__list { display: flex; flex-direction: column; gap: 34px; padding-block: 6px; min-width: 0; width: 100%; }
+.s-story__step { display: flex; flex-direction: column; gap: 8px; opacity: .3;
+  transition: opacity var(--m-dur) var(--m-ease), gap var(--m-dur) var(--m-ease); }
+.s-story__step.is-active { opacity: 1; gap: 10px; }
+.s-story__num { color: var(--text-4); font-size: 13px; font-weight: 600; line-height: 16px; transition: color var(--m-dur) var(--m-ease); }
+.s-story__step.is-active .s-story__num { color: var(--text-3); }
+.s-story__step-title { color: var(--ink); font-size: 22px; font-weight: 500; letter-spacing: -0.02em; line-height: 28px;
+  transition: font-size var(--m-dur) var(--m-ease), line-height var(--m-dur) var(--m-ease), letter-spacing var(--m-dur) var(--m-ease); }
+.s-story__step.is-active .s-story__step-title { font-size: 26px; letter-spacing: -0.025em; line-height: 31px; }
+/* Body collapses to 0 height on inactive steps (grid-row trick animates to the content's own height) */
+.s-story__step-body { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
+  transition: grid-template-rows var(--m-dur) var(--m-ease), opacity var(--m-dur) var(--m-ease), visibility 0s var(--m-dur); }
+.s-story__step.is-active .s-story__step-body { grid-template-rows: 1fr; opacity: 1; visibility: visible;
+  transition: grid-template-rows var(--m-dur) var(--m-ease), opacity var(--m-dur) var(--m-ease) calc(var(--m-stagger)), visibility 0s; }
+.s-story__step-text { min-height: 0; overflow: hidden; color: var(--text-2); font-size: 16px; line-height: 25px; }
+.s-story__inline { display: none; }
+
+/* Stage */
+.s-story__stage { position: relative; flex: 1 1 auto; height: var(--stage-h); }
+.s-story__frame { position: absolute; top: 0; left: 0; right: 20px; bottom: 10px; border-radius: 36px; overflow: hidden; background: var(--ink-raised); }
+.s-story__photo { position: absolute; inset: 0; }
+.s-story__photo + .s-story__photo { clip-path: inset(100% 0 0 0); }
+
+/* Shortlist chip */
+/* The chip sits in a bone notch cut into the photo's top-right corner, clear of faces and laptops */
+.s-story__chip-wrap { --nr: 24px; position: absolute; top: 0; right: 0; z-index: 3; padding: 0 0 12px 12px;
+  background: var(--bone); border-bottom-left-radius: 30px; }
+.s-story__chip-wrap::before, .s-story__chip-wrap::after { content: ""; position: absolute; width: var(--nr); height: var(--nr);
+  background: radial-gradient(circle at 0 100%, transparent calc(var(--nr) - .5px), var(--bone) var(--nr)); }
+.s-story__chip-wrap::before { top: 0; left: calc(var(--nr) * -1); }
+.s-story__chip-wrap::after { bottom: calc(var(--nr) * -1); right: 0; }
+.s-story__chip { display: flex; flex-direction: column; gap: 8px; width: 300px; padding: 16px;
+  border-radius: 20px; background: var(--paper); box-shadow: 0 1px 0 rgba(22, 38, 46, .06), 0 10px 26px rgba(22, 38, 46, .08); }
+.s-story__chip-h { color: var(--ink); font-size: 14px; font-weight: 600; line-height: 18px; }
+.s-story__chip ul { display: flex; flex-direction: column; gap: 8px; }
+.s-story__chip li { display: flex; align-items: center; justify-content: space-between; color: var(--ink); font-size: 12px; line-height: 16px; }
+/* SVG ticks, green — no text glyphs, no spinner ring */
+.s-story__tick { width: 14px; height: 14px; flex-shrink: 0; fill: none; stroke: var(--green); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.s-story__chip-cta { display: flex; justify-content: center; padding: 9px; border-radius: 999px; background: var(--ink); color: var(--bone);
+  font-size: 12px; font-weight: 600; line-height: 16px; }
+
+@media (max-width: 1100px) {
+  .s-story__body { gap: 36px; }
+  .s-story__steps { width: 360px; }
+}
+
+/* Below 900px: no pinning — each step shows its photo inline */
+@media (max-width: 899px) {
+  .s-story__pin { padding-top: 96px; padding-bottom: 24px; }
+  .s-story__body { display: block; }
+  .s-story__steps { width: 100%; height: auto; }
+  .s-story__stage { display: none; }
+  .s-story__list { gap: 48px; padding-block: 0; width: 100%; }
+  .s-story__step { opacity: 1; gap: 10px; }
+  .s-story__step .s-story__num { color: var(--text-3); }
+  .s-story__step .s-story__step-title { font-size: 24px; line-height: 30px; }
+  .s-story__inline { display: block; position: relative; margin-top: 10px; width: 100%; aspect-ratio: 700 / 590; border-radius: 28px; }
+  .s-story__inline .s-story__chip-wrap { right: 16px; bottom: 16px; }
+  .s-story__inline .s-story__chip { width: min(260px, calc(100vw - 2 * var(--page-pad) - 32px)); }
+}
+@media (max-width: 520px) {
+  .s-story__inline { aspect-ratio: 4 / 5; }
+}
+
+/* Tag cards for steps 2–4: each sits in its own corner notch, shown while its step is active */
+.s-story__tag { --nr: 24px; --np: 12px; opacity: 0; visibility: hidden; transform: translateY(-8px);
+  transition: opacity var(--m-dur) var(--m-ease), transform var(--m-dur) var(--m-ease), visibility 0s var(--m-dur); }
+.s-story__tag.is-on { opacity: 1; visibility: visible; transform: none;
+  transition: opacity var(--m-dur) var(--m-ease) var(--m-stagger), transform var(--m-dur) var(--m-ease) var(--m-stagger), visibility 0s; }
+.s-story__chip--sm { width: 250px; gap: 10px; }
+.s-story__pills { display: flex !important; flex-direction: row !important; flex-wrap: wrap; gap: 6px !important; }
+.s-story__pills li { padding: 4px 10px; border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 1px rgba(22, 38, 46, .14); color: var(--ink); font-size: 12px; font-weight: 500; line-height: 16px; }
+.s-story__flag { width: 8px; height: 8px; border-radius: 999px; background: var(--ink); opacity: .55; }
+@media (max-width: 899px) {
+  .s-story__tag { opacity: 1; visibility: visible; transform: none; }
+  .s-story__inline { position: relative; }
+}
+
+/* Fix: dark hairlines along the photo edges while scrolling. The frame and photo slots had ink backgrounds,
+   which bled through the anti-aliased rounded edges as the photos moved. Use the page colour behind the photos
+   and give the frame its own compositing layer so the rounded clip stays crisp during the wipe. */
+.s-story__frame { background: var(--bone); isolation: isolate; transform: translateZ(0); }
+.s-story__frame .img-slot.has-img { background: transparent; }

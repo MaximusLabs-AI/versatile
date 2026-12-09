@@ -1,0 +1,89 @@
+/* 12 Book a call — white card on bone: tall photo (notch with call card) + headline, checklist, form.
+   Motion: card rises in, photo settles from a slight zoom, ticks draw in at the shared stagger. */
+.s-book { padding-top: clamp(96px, 11.1vw, 160px); }
+.s-book__card { --surface: #fff; display: flex; padding: 12px; border: 1px solid rgba(22, 38, 46, .10); border-radius: 28px; background: var(--surface);
+  box-shadow: 0 1px 0 rgba(22, 38, 46, .04), 0 24px 60px rgba(22, 38, 46, .08); }
+
+/* Photo */
+.s-book__photo { --photo: url('../assets/img/IMG-07.jpg'); position: relative; flex: 0 0 500px; min-height: 640px; border-radius: 20px; overflow: hidden; background: var(--ink); isolation: isolate; }
+.s-book__img { position: absolute; inset: -6%; background: var(--photo) 44% 40% / cover no-repeat; transform-origin: 45% 40%; }
+
+/* Notch (card-surface tab cut into the photo's bottom-left) */
+.s-book__notch { position: absolute; left: 0; bottom: 0; z-index: 2; padding: 12px 12px 0 0; background: var(--surface); border-top-right-radius: 28px; }
+.s-book__corner { position: absolute; width: 22px; height: 22px; fill: var(--surface); }
+.s-book__corner--top { left: 0; top: -22px; }
+.s-book__corner--right { right: -22px; bottom: 0; }
+.s-book__call { width: 340px; max-width: 100%; padding: 18px 20px; border: 1px solid rgba(22, 38, 46, .08); border-radius: 16px; background: var(--bone); }
+.s-book__call-title { font-size: 15px; font-weight: 600; line-height: 20px; color: var(--ink); }
+.s-book__call-body { margin-top: 6px; font-size: 14px; line-height: 21px; color: var(--text-3); }
+
+/* Content */
+.s-book__main { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 36px; padding: 56px 56px 52px 64px; }
+.s-book__title { font-size: clamp(40px, 4.45vw, 64px); font-weight: 500; letter-spacing: -0.045em; line-height: 1; color: var(--ink); }
+.s-book__title span { color: var(--coral); }
+
+.s-book__list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; padding-top: 20px; border-top: 1px solid rgba(22, 38, 46, .10); }
+.s-book__list li { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 20px; color: var(--ink); }
+.s-book__tick { flex: 0 0 18px; width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.s-book__tick path { stroke-dasharray: 18; stroke-dashoffset: 0; }
+
+/* Form */
+.s-book__form { display: flex; flex-direction: column; gap: 14px; margin-top: auto; }
+.s-book__form[hidden] { display: none; }
+.s-book__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.s-book__field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.s-book__label { font-size: 13px; font-weight: 500; line-height: 16px; color: var(--text-3); }
+.s-book__select { position: relative; }
+.s-book__input { display: block; width: 100%; height: 48px; padding: 0 14px; border: 1px solid rgba(22, 38, 46, .16); border-radius: 10px; background: #fff;
+  font: inherit; font-size: 15px; line-height: 20px; color: var(--ink); appearance: none; -webkit-appearance: none;
+  transition: border-color .2s, box-shadow .2s; }
+.s-book__input:hover { border-color: rgba(22, 38, 46, .28); }
+.s-book__input:focus { outline: none; border-color: var(--coral); box-shadow: 0 0 0 3px rgba(228, 113, 89, .22); }
+.s-book__input[aria-invalid="true"] { border-color: #B8432C; }
+select.s-book__input { padding-right: 40px; cursor: pointer; }
+.s-book__chev { position: absolute; right: 14px; top: 50%; width: 14px; height: 14px; transform: translateY(-50%); fill: none; stroke: var(--ink);
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.s-book__error { font-size: 13px; line-height: 18px; color: #B8432C; }
+.s-book__actions { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
+.s-book__btn { display: flex; justify-content: center; align-items: center; gap: 10px; height: 52px; border-radius: 10px; font: inherit; font-size: 16px; font-weight: 500; line-height: 20px;
+  cursor: pointer; transition: transform .25s var(--m-ease), background-color .2s, border-color .2s; }
+.s-book__btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--m-ease); }
+.s-book__btn:hover { transform: translateY(-1px); }
+.s-book__btn:hover svg { transform: translateX(3px); }
+.s-book__btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(228, 113, 89, .35); }
+.s-book__btn--ink { background: var(--ink); color: var(--paper); }
+.s-book__btn--ink:hover { background: var(--ink-raised); }
+.s-book__btn--line { border: 1px solid rgba(22, 38, 46, .18); background: #fff; color: var(--ink); }
+.s-book__btn--line:hover { border-color: rgba(22, 38, 46, .4); }
+.s-book__note { max-width: 460px; font-size: 13px; line-height: 19px; color: var(--text-3); }
+
+.s-book__thanks { display: flex; align-items: center; gap: 12px; margin-top: auto; padding: 18px 0; font-size: 17px; font-weight: 500; line-height: 22px; color: var(--ink); }
+.s-book__thanks[hidden] { display: none; }
+.s-book__thanks .s-book__tick { stroke: var(--green); }
+.s-book__thanks.is-in { animation: s-book-in var(--m-dur) var(--m-ease) both; }
+@keyframes s-book-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Motion start states (only when JS runs; GSAP animates to the end state) */
+.s-book.js-anim .s-book__card { opacity: 0; transform: translateY(48px); }
+.s-book.js-anim .s-book__img { transform: scale(1.06); }
+.s-book.js-anim .s-book__call { opacity: 0; transform: translateY(12px); }
+.s-book.js-anim .s-book__list .s-book__tick path { stroke-dashoffset: 18; }
+
+@media (max-width: 1100px) {
+  .s-book__photo { flex-basis: 400px; }
+  .s-book__main { padding: 44px 36px 40px 44px; }
+  .s-book__call { width: 300px; }
+}
+@media (max-width: 900px) {
+  .s-book__card { flex-direction: column; }
+  .s-book__photo { flex-basis: auto; min-height: 0; aspect-ratio: 4 / 3.4; }
+  .s-book__main { padding: 40px 20px 28px; gap: 28px; }
+}
+@media (max-width: 560px) {
+  .s-book__card { padding: 8px; border-radius: 22px; }
+  .s-book__photo { aspect-ratio: 4 / 5; border-radius: 16px; }
+  .s-book__call { width: 270px; padding: 14px 16px; }
+  .s-book__main { padding: 32px 12px 20px; }
+  .s-book__list, .s-book__fields { grid-template-columns: 1fr; }
+  .s-book__fields { gap: 14px; }
+}

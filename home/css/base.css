@@ -1,0 +1,118 @@
+/* Versatile Club · Homepage V2 — tokens, reset, shared pieces. Section styles live in css/NN-name.css. */
+:root {
+  /* neutrals */
+  --bone: #F4F0EA;        /* page background */
+  --paper: #FBFAF8;       /* light cards */
+  --ink: #16262E;         /* text, dark cards */
+  --ink-raised: #223A45;
+  /* frames and accents */
+  --mist: #E6EEF4;
+  --mist-deep: #C9DCE9;
+  --peach: #EFDCD1;
+  --mint: #E1EFE8;
+  --mint-deep: #C6E0D5;
+  --coral: #E47159;
+  --green: #2F6B52;
+  /* text */
+  --text-2: #4A5C64;
+  --text-3: #5A6B72;
+  --text-4: #7C8B92;
+  --nav-text: #3F5058;
+  --on-dark: #B9C7CE;
+  --on-dark-2: #7F949E;
+  --line: rgba(22, 38, 46, 0.12);
+
+  --font: "General Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --page-pad: clamp(20px, 6.95vw, 100px);   /* 100px at 1440 */
+  --maxw: 1440px;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bone); color: var(--ink); font-family: var(--font);
+  font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none; overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3, h4, p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--page-pad); }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: var(--radius-pill);
+  font-size: 15px; font-weight: 500; line-height: 18px; white-space: nowrap; transition: transform .25s var(--ease-out), background-color .2s, color .2s, border-color .2s; }
+.btn:hover { transform: translateY(-1px); }
+.btn--ink { background: var(--ink); color: var(--bone); }
+.btn--ink:hover { background: var(--ink-raised); }
+.btn--coral { background: var(--coral); color: #fff; }
+.btn--ghost { border: 1px solid rgba(22, 38, 46, .22); color: var(--ink); }
+.btn--ghost:hover { border-color: var(--ink); }
+
+/* Real-world image slot. Shows the photo when assets/img/<ID>.* exists, else a striped placeholder with its tag. */
+.img-slot { position: relative; overflow: hidden; background-color: #58433B;
+  background-image: repeating-linear-gradient(135deg, #6A5148 0 14px, #58433B 14px 28px); background-size: auto; }
+.img-slot[data-tone="cool"] { background-color: #223A45; background-image: repeating-linear-gradient(135deg, #2A4350 0 14px, #223A45 14px 28px); }
+/* Filled slot: the photo is drawn slightly oversize (3% each side) so film borders baked into generated photos never show. */
+.img-slot.has-img { background: transparent; } /* transparent so no dark hairline shows at rounded edges and notch cuts */
+.img-slot.has-img::before { content: ""; position: absolute; inset: -3%; background: var(--img) var(--pos, center) / cover no-repeat; }
+.img-slot::after { content: attr(data-img); position: absolute; left: 14px; bottom: 14px; padding: 4px 9px; border-radius: 999px;
+  background: var(--coral); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .06em; line-height: 14px; pointer-events: none; }
+.img-slot.has-img::after { content: none; }
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bone) 86%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); transition: box-shadow .3s; }
+.nav.is-scrolled { box-shadow: 0 1px 0 var(--line); }
+.nav__inner { display: flex; align-items: center; justify-content: space-between; padding-block: 18px; }
+.nav__left { display: flex; align-items: center; gap: 48px; }
+.wordmark { display: inline-flex; align-items: baseline; gap: 4px; font-size: 23px; line-height: 28px; letter-spacing: -0.035em; }
+.wordmark b { font-weight: 600; color: var(--ink); }
+.wordmark span { font-weight: 500; color: #94A3B8; }
+.wordmark i { width: 7px; height: 7px; border-radius: 999px; background: var(--coral); align-self: center; transform: translateY(4px); }
+/* Links, dropdowns and the mobile sheet live in css/01-nav.css */
+
+/* Reveal helper used by several sections */
+.reveal { opacity: 0; transform: translateY(24px); }
+.reveal.is-in { opacity: 1; transform: none; transition: opacity .8s var(--ease-out), transform .8s var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* Cut-corner notch: a bone tab cut into a photo's corner, with inverted rounded corners.
+   Put it inside a rounded parent with overflow hidden/clip. Variants: --br, --bl, --tr, --tl. */
+.notch { --nr: 22px; --np: 12px; position: absolute; z-index: 4; background: var(--bone); }
+.notch::before, .notch::after { content: ""; position: absolute; width: var(--nr); height: var(--nr); pointer-events: none; }
+.notch--br { right: 0; bottom: 0; padding: var(--np) 0 0 var(--np); border-top-left-radius: calc(var(--nr) + 6px); }
+.notch--br::before { top: calc(var(--nr) * -1); right: 0; background: radial-gradient(circle at 0 0, transparent calc(var(--nr) - .5px), var(--bone) var(--nr)); }
+.notch--br::after { bottom: 0; left: calc(var(--nr) * -1); background: radial-gradient(circle at 0 0, transparent calc(var(--nr) - .5px), var(--bone) var(--nr)); }
+.notch--bl { left: 0; bottom: 0; padding: var(--np) var(--np) 0 0; border-top-right-radius: calc(var(--nr) + 6px); }
+.notch--bl::before { top: calc(var(--nr) * -1); left: 0; background: radial-gradient(circle at 100% 0, transparent calc(var(--nr) - .5px), var(--bone) var(--nr)); }
+.notch--bl::after { bottom: 0; right: calc(var(--nr) * -1); background: radial-gradient(circle at 100% 0, transparent calc(var(--nr) - .5px), var(--bone) var(--nr)); }
+.notch--tr { right: 0; top: 0; padding: 0 0 var(--np) var(--np); border-bottom-left-radius: calc(var(--nr) + 6px); }
+.notch--tr::before { top: 0; left: calc(var(--nr) * -1); background: radial-gradient(circle at 0 100%, transparent calc(var(--nr) - .5px), var(--bone) var(--nr)); }
+.notch--tr::after { bottom: calc(var(--nr) * -1); right: 0; background: radial-gradient(circle at 0 100%, transparent calc(var(--nr) - .5px), var(--bone) var(--nr)); }
+.notch--tl { left: 0; top: 0; padding: 0 var(--np) var(--np) 0; border-bottom-right-radius: calc(var(--nr) + 6px); }
+.notch--tl::before { top: 0; right: calc(var(--nr) * -1); background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - .5px), var(--bone) var(--nr)); }
+.notch--tl::after { bottom: calc(var(--nr) * -1); left: 0; background: radial-gradient(circle at 100% 100%, transparent calc(var(--nr) - .5px), var(--bone) var(--nr)); }
+/* Cards inside a notch sit flat on the bone, not floating */
+.notch > * { box-shadow: 0 1px 0 rgba(22, 38, 46, .06), 0 10px 26px rgba(22, 38, 46, .08) !important; }
+/* Empty decorative cut */
+.notch--empty { width: 44px; height: 44px; }
+
+/* Shared motion tokens — every card story uses these so all motion feels like one system */
+:root {
+  --m-ease: cubic-bezier(.22, 1, .36, 1);   /* GSAP: "power3.out" */
+  --m-dur: .5s;                             /* one UI change (row in, status flip, tick) */
+  --m-stagger: .12s;                        /* gap between rows */
+  --m-loop: 4.8s;                           /* full card story, then hold, then replay */
+}

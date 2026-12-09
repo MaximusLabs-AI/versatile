@@ -1,0 +1,37 @@
+/* 11 FAQ — accordion list */
+.s-faq { padding-top: clamp(96px, 11.1vw, 160px); }
+.s-faq__inner { display: flex; gap: 80px; align-items: flex-start; }
+.s-faq__intro { flex: 0 0 380px; display: flex; flex-direction: column; gap: 18px; }
+.s-faq__title { font-size: clamp(36px, 3.9vw, 56px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.036; color: var(--ink); }
+.s-faq__lede { font-size: 15px; line-height: 23px; color: var(--text-2); }
+.s-faq__list { flex: 1 1 auto; min-width: 0; border-bottom: 1px solid rgba(22, 38, 46, .18); }
+
+.s-faq__item { border-top: 1px solid rgba(22, 38, 46, .18); transition: border-color .3s; }
+.s-faq__item.is-open { border-top-color: var(--ink); }
+.s-faq__q { margin: 0; font: inherit; }
+.s-faq__btn { width: 100%; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding-block: 22px;
+  text-align: left; font-size: 18px; font-weight: 500; line-height: 22px; color: var(--ink); }
+.s-faq__btn:focus-visible { outline-offset: -2px; }
+.s-faq__icon { position: relative; flex: 0 0 14px; width: 14px; height: 22px; color: var(--ink); transition: color .3s; }
+.s-faq__icon::before, .s-faq__icon::after { content: ""; position: absolute; left: 0; top: 10px; width: 14px; height: 1.6px; border-radius: 2px; background: currentColor;
+  transition: transform .4s var(--ease-out); }
+.s-faq__icon::after { transform: rotate(90deg); }
+.s-faq__item.is-open .s-faq__icon { color: var(--ink); }
+.s-faq__item.is-open .s-faq__icon::after { transform: rotate(0deg); }
+.s-faq__btn:hover .s-faq__icon { color: var(--ink); }
+
+/* height animation: grid rows 0fr -> 1fr */
+.s-faq__panel { display: grid; grid-template-rows: 0fr; }
+.s-faq__panel { margin-top: 0; transition: grid-template-rows .45s var(--ease-out), margin-top .45s var(--ease-out); }
+.s-faq__item.is-open .s-faq__panel { grid-template-rows: 1fr; margin-top: -12px; }
+.s-faq__body { overflow: hidden; min-height: 0; }
+.s-faq__body p { max-width: 640px; padding-bottom: 22px; font-size: 16px; line-height: 25px; color: var(--text-2);
+  opacity: 0; transform: translateY(-6px); transition: opacity .3s, transform .45s var(--ease-out); }
+.s-faq__item.is-open .s-faq__body p { opacity: 1; transform: none; transition-delay: .08s; }
+
+@media (max-width: 1100px) { .s-faq__inner { gap: 48px; } .s-faq__intro { flex-basis: 300px; } }
+@media (max-width: 900px) {
+  .s-faq__inner { flex-direction: column; gap: 36px; }
+  .s-faq__intro { flex-basis: auto; max-width: 560px; }
+  .s-faq__btn { font-size: 17px; }
+}

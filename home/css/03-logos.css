@@ -1,0 +1,29 @@
+/* 03 Logo marquee · 40s linear loop, edge fades, pauses on hover */
+.s-logos { padding-top: 56px; }
+.s-logos__viewport { overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
+.s-logos__track { display: flex; width: max-content; animation: s-logos-marquee 60s linear infinite; will-change: transform; }
+.s-logos__viewport:hover .s-logos__track { animation-play-state: paused; }
+.s-logos__list { display: flex; align-items: center; gap: 56px; padding-right: 56px; flex-shrink: 0; }
+.s-logos__item { display: flex; align-items: center; flex-shrink: 0; height: 40px; }
+/* Real wordmarks, all tinted to one ink tone so the strip reads as one calm row */
+.s-logos__item img { height: 24px; width: auto; max-width: 150px; object-fit: contain;
+  filter: grayscale(1); opacity: .7; transition: opacity .3s, filter .3s; }
+.s-logos__item:hover img { filter: none; opacity: 1; }
+.s-logos__item--giant-eagle img, .s-logos__item--croma img { height: 34px; }
+
+/* White-on-dark originals: draw them in ink */
+.s-logos__item--ethos-life img, .s-logos__item--instawp img, .s-logos__item--sensibull img, .s-logos__item--jupiter-money img { filter: brightness(0); opacity: .62; }
+.s-logos__item--ethos-life:hover img, .s-logos__item--instawp:hover img, .s-logos__item--sensibull:hover img { filter: brightness(0); }
+@keyframes s-logos-marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+
+@media (max-width: 899px) {
+  .s-logos { padding-top: 40px; }
+  .s-logos__list { gap: 32px; padding-right: 32px; }
+  .s-logos__item { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s-logos__track { animation: none; }
+  .s-logos__viewport { overflow-x: auto; }
+}

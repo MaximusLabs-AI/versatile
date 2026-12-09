@@ -1,0 +1,121 @@
+/* 04 Scroll chapter — pinned; vertical scroll slides the panels sideways. No rail: panels that aren't centred dim, the centred one brightens. */
+.s-chapter { --rail-track: #E3DED6; --dim: .35; --panel-h: clamp(460px, calc(100svh - 330px), 600px); position: relative; }
+.s-chapter__pin { display: flex; flex-direction: column; gap: 40px; padding-top: clamp(72px, 12vh, 150px); padding-bottom: 40px; overflow: clip; }
+
+/* Head */
+.s-chapter__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+.s-chapter__title { width: 760px; max-width: 100%; flex-shrink: 1; color: var(--ink); font-size: clamp(40px, 5vw, 72px); font-weight: 500;
+  letter-spacing: -0.05em; line-height: 0.972; }
+
+/* Track */
+.s-chapter__viewport { width: 100%; }
+.s-chapter__track { display: flex; gap: 24px; width: max-content; padding-inline: max(var(--page-pad), calc((100vw - var(--maxw)) / 2 + var(--page-pad)));
+  will-change: transform; }
+.s-chapter__panel { position: relative; flex-shrink: 0; height: var(--panel-h); border-radius: 40px; overflow: clip; will-change: opacity; }
+/* Before JS runs, only the first panel is lit; js scrubs opacity from here */
+.s-chapter__panel + .s-chapter__panel { opacity: var(--dim); }
+.s-chapter__kicker { font-size: 14px; font-weight: 600; line-height: 18px; color: var(--on-dark); }
+.s-chapter__kicker--peach { color: var(--peach); }
+.s-chapter__kicker--mist { color: #D9E1E4; }
+
+/* Panel 1 · ink */
+.s-chapter__panel--ink { display: flex; width: clamp(760px, 69.5vw, 1000px); background: var(--ink); }
+.s-chapter__p1-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; width: 47%; flex-shrink: 0; padding: 48px; }
+.s-chapter__p1-top { display: flex; flex-direction: column; gap: 18px; }
+.s-chapter__p1-title { color: var(--bone); font-size: clamp(36px, 3.34vw, 48px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.042; }
+.s-chapter__p1-body { color: var(--on-dark); font-size: 17px; line-height: 26px; }
+.s-chapter__p1-close { color: var(--bone); font-size: 24px; font-weight: 500; letter-spacing: -0.02em; line-height: 30px; }
+.s-chapter__p1-close span { color: var(--on-dark); }
+.s-chapter__p1-ill { position: relative; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 40px; }
+.s-chapter__months { display: flex; flex-direction: column; gap: 8px; opacity: .55; }
+.s-chapter__months li, .s-chapter__ours { display: flex; align-items: center; gap: 10px; }
+.s-chapter__months .m, .s-chapter__ours .m { width: 100px; flex-shrink: 0; color: var(--on-dark); font-size: 13px; line-height: 16px; }
+.s-chapter__months .bar { flex: 1 1 auto; display: flex; align-items: center; height: 30px; padding-left: 12px; border-radius: 10px;
+  background: var(--ink-raised); color: var(--bone); font-size: 13px; line-height: 16px; white-space: nowrap; overflow: hidden; }
+/* Our row: same shape as the month rows, lit (paper bar, ink text) */
+.s-chapter__ours .m { color: var(--paper); font-size: 13px; font-weight: 600; line-height: 16px; white-space: nowrap; }
+.s-chapter__ours .bar { flex: 1 1 auto; display: flex; align-items: center; height: 30px; padding-left: 12px; border-radius: 10px;
+  background: var(--paper); color: var(--ink); font-size: 13px; font-weight: 600; line-height: 16px; white-space: nowrap; }
+
+/* Panels 2–3 shared */
+.s-chapter__panel--photo, .s-chapter__panel--entity { display: flex; flex-direction: column; justify-content: space-between; width: clamp(620px, 57vw, 820px); padding: 44px; }
+.s-chapter__p-top { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 16px; width: 400px; max-width: 100%; }
+.s-chapter__p-top--wide { width: 440px; }
+.s-chapter__p-title { color: var(--paper); font-size: clamp(34px, 3.06vw, 44px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.045; }
+
+/* Panel 2 · photo */
+.s-chapter__photo { position: absolute; inset: 0; z-index: 0; }
+.s-chapter__shade { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(10, 20, 26, .75) 0%, rgba(10, 20, 26, .1) 60%); }
+.s-chapter__filings { position: relative; z-index: 2; align-self: flex-end; display: flex; flex-direction: column; gap: 9px; width: 290px; padding: 16px;
+  border-radius: 20px; background: var(--paper); box-shadow: 0 20px 44px rgba(10, 20, 26, .3); }
+.s-chapter__filings-h { color: var(--ink); font-size: 14px; font-weight: 600; line-height: 18px; }
+.s-chapter__filings ul { display: flex; flex-direction: column; gap: 9px; }
+.s-chapter__filings li { display: flex; align-items: center; justify-content: space-between; color: var(--ink); font-size: 12px; line-height: 16px; }
+.s-chapter__filings .st { position: relative; display: inline-flex; align-items: center; justify-content: flex-end; min-width: 42px; height: 16px; }
+.s-chapter__filings .st b { color: var(--green); font-weight: 600; white-space: nowrap; }
+.s-chapter__filings .ring { position: absolute; right: 0; top: 2px; width: 12px; height: 12px; border-radius: 999px; border: 2px solid var(--rail-track);
+  border-top-color: var(--ink); opacity: 0; }
+.s-chapter__filings .ring.is-spin { animation: s-chapter-spin .8s linear infinite; }
+@keyframes s-chapter-spin { to { transform: rotate(360deg); } }
+
+/* Panel 3 · IMG-15 under an ink gradient; the entity card sits in a bone notch bottom-left */
+.s-chapter__panel--entity { background: var(--ink); }
+.s-chapter__shade--ink { background: linear-gradient(180deg, rgba(22, 38, 46, .82) 0%, rgba(22, 38, 46, .45) 45%, rgba(22, 38, 46, .15) 100%); }
+.s-chapter__panel--entity .notch { --nr: 24px; --np: 12px; }
+.s-chapter__entity { display: flex; flex-direction: column; gap: 6px; width: 340px; max-width: 100%; padding: 20px; border-radius: 22px; background: var(--paper); }
+.s-chapter__entity-name { color: var(--ink); font-size: 15px; font-weight: 600; line-height: 18px; }
+.s-chapter__entity-meta { color: var(--text-3); font-size: 13px; line-height: 16px; }
+
+/* Below 900px: no pinning — the panels stack vertically */
+@media (max-width: 899px) {
+  .s-chapter__pin { gap: 32px; padding-top: 96px; padding-bottom: 24px; }
+  .s-chapter__head { flex-direction: column; align-items: flex-start; }
+  .s-chapter__panel + .s-chapter__panel { opacity: 1; }
+  .s-chapter__track { flex-direction: column; width: 100%; padding-inline: var(--page-pad); gap: 16px; transform: none !important; }
+  .s-chapter__panel { width: 100% !important; height: auto; border-radius: 28px; }
+  .s-chapter__panel--ink { flex-direction: column; }
+  .s-chapter__p1-copy { width: 100%; padding: 32px 28px 8px; }
+  .s-chapter__p1-ill { padding: 28px; }
+  .s-chapter__panel--photo, .s-chapter__panel--entity { min-height: 480px; gap: 40px; padding: 32px 28px; }
+}
+@media (max-width: 520px) {
+  .s-chapter__p1-close { font-size: 20px; line-height: 26px; }
+  .s-chapter__months .m, .s-chapter__ours .m { width: 84px; }
+  .s-chapter__entity { width: calc(100vw - 2 * var(--page-pad) - 40px); }
+  .s-chapter__filings { width: 100%; align-self: stretch; }
+}
+
+/* Cut corner: the filings card sits in a notch at the photo's bottom-right */
+.s-chapter__panel--photo .notch { --nr: 24px; --np: 14px; }
+.s-chapter__panel--photo .notch .s-chapter__filings { align-self: auto; }
+@media (max-width: 899px) { .s-chapter__panel--photo { padding-bottom: 230px; } .s-chapter__panel--entity { padding-bottom: 140px; } }
+
+.s-chapter__filings .st b { display: inline-flex; align-items: center; gap: 4px; }
+.s-chapter__filings .tick { width: 12px; height: 12px; fill: none; stroke: var(--green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Floating cards (trial, replaces the notch cut): the card hovers over the photo, inset from the corner,
+   with a soft lift so it reads as a layer above the image rather than a cut-out. */
+.s-chapter__float { position: absolute; z-index: 3; bottom: 28px; }
+.s-chapter__float--br { right: 28px; }
+.s-chapter__float--bl { left: 28px; }
+.s-chapter__float .s-chapter__filings, .s-chapter__float .s-chapter__entity {
+  border: 1px solid rgba(255, 255, 255, .6); box-shadow: 0 2px 6px rgba(10, 20, 26, .12), 0 28px 60px -12px rgba(10, 20, 26, .45); }
+
+/* Filings card, minimal: status said once in the header, each row is a name and a tick */
+.s-chapter__filings { width: 300px; gap: 14px; padding: 20px 22px; border-radius: 22px; }
+.s-chapter__filings-h { display: flex; justify-content: space-between; align-items: baseline; font-size: 17px; line-height: 22px; letter-spacing: -0.01em; }
+.s-chapter__filings-h span { font-size: 13px; font-weight: 500; color: var(--green); }
+.s-chapter__filings ul { gap: 12px; }
+.s-chapter__filings li { font-size: 15px; line-height: 20px; }
+.s-chapter__filings .st { min-width: 20px; height: 20px; }
+.s-chapter__filings .st .tick { width: 18px; height: 18px; }
+.s-chapter__filings .ring { top: 3px; width: 14px; height: 14px; }
+.s-chapter__filings .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.s-chapter__entity { padding: 22px 24px; }
+.s-chapter__entity-name { font-size: 17px; line-height: 22px; }
+.s-chapter__entity-meta { font-size: 14px; line-height: 20px; }
+@media (max-width: 899px) {
+  .s-chapter__float { position: relative; inset: auto; align-self: flex-start; }
+  .s-chapter__float--br { align-self: flex-end; }
+}

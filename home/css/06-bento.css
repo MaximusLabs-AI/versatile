@@ -1,0 +1,127 @@
+/* 06 · Hover-story bento — Multiplier-style product cards.
+   A + D: pre-rendered reeded-glass photos (fx/reeded-*). B: solid coral. C: ink + fine grain.
+   Each card has a white product UI that plays a looping story (js/06-bento.js, VC.motion). */
+.s-bento { padding-top: clamp(96px, 11.1vw, 160px); }
+
+.s-bento__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 24px; margin-bottom: 20px; }
+.s-bento__title { max-width: 800px; font-size: clamp(36px, 4.45vw, 64px); font-weight: 500; letter-spacing: -0.045em; line-height: 1; color: var(--ink); }
+.s-bento__hint { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: 14px; line-height: 18px; color: var(--text-4); }
+
+.s-bento__grid { display: flex; flex-wrap: wrap; gap: 20px; }
+
+/* ---------- Card shell ---------- */
+.s-bento__card { --pad: 34px; position: relative; flex: 1 1 calc((100% - 20px) / 2.45); min-width: 0; height: 500px; padding: var(--pad);
+  border-radius: 32px; overflow: clip; isolation: isolate; color: #fff; background: var(--ink); }
+.s-bento__card--wide { flex: 0 0 calc((100% - 20px) * 1.45 / 2.45); }
+.s-bento__card--short { height: 480px; }
+.s-bento__card--coral { background: var(--coral); }
+.s-bento__card--ink { background: var(--ink); }
+
+.s-bento__photo { position: absolute; inset: 0; z-index: -2; background: var(--bg) center / cover no-repeat;
+  transition: transform 1.2s var(--m-ease, var(--ease-out)); }
+.s-bento__card:hover .s-bento__photo { transform: scale(1.03); }
+.s-bento__shade { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(22, 38, 46, .40) 0%, rgba(22, 38, 46, .18) 50%, rgba(22, 38, 46, .18) 100%); }
+.s-bento__grain { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 160px 160px; }
+
+.s-bento__top { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.s-bento__heading { display: flex; flex-direction: column; gap: 8px; max-width: 360px; }
+.s-bento__card:not(.s-bento__card--wide) .s-bento__heading { max-width: 330px; }
+.s-bento__eyebrow { font-size: 15px; font-weight: 600; line-height: 20px; color: rgba(255, 255, 255, .86); }
+.s-bento__card-title { font-size: clamp(24px, 2.1vw, 30px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.133; color: #fff; }
+.s-bento__arrow { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 999px;
+  background: rgba(255, 255, 255, .18); color: #fff; transition: transform .4s var(--ease-out), background-color .3s; }
+.s-bento__arrow svg { display: block; }
+.s-bento__card:hover .s-bento__arrow { transform: rotate(45deg); background: rgba(255, 255, 255, .28); }
+
+/* ---------- White product UI card ---------- */
+.s-bento__ui { position: absolute; top: 168px; right: 40px; width: 320px; max-width: calc(100% - 2 * var(--pad));
+  display: flex; flex-direction: column; padding: 16px 18px; border-radius: 14px; background: #fff; color: var(--ink);
+  box-shadow: 0 2px 6px rgba(10, 20, 26, .08), 0 24px 48px rgba(10, 20, 26, .22); font-size: 13px; line-height: 18px; }
+.s-bento__ui--a, .s-bento__ui--d { right: 56px; width: 340px; }
+.s-bento__ui--b, .s-bento__ui--c { gap: 12px; }
+.s-bento__ui--b { gap: 14px; }
+.s-bento__ui--d { top: 176px; gap: 2px; padding: 10px; }
+
+.s-bento__ui-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.s-bento__ui--a .s-bento__ui-head { padding-bottom: 12px; }
+.s-bento__ui-head--stack { flex-direction: column; align-items: flex-start; gap: 2px; }
+.s-bento__ui-title { font-size: 14px; font-weight: 600; line-height: 18px; }
+.s-bento__ui-sub { font-size: 12px; line-height: 16px; color: var(--text-3); }
+.s-bento__run { padding: 7px 12px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; }
+
+.s-bento__row-i { display: flex; align-items: center; gap: 10px; padding-block: 9px; border-top: 1px solid rgba(22, 38, 46, .08); }
+.s-bento__pay-row { gap: 12px; }
+.s-bento__ic { flex-shrink: 0; color: var(--text-3); }
+.s-bento__label { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Status: clock "Pending" crossfades to green tick "Paid/Signed/Filed" (both stacked in one cell) */
+.s-bento__st { display: grid; flex-shrink: 0; width: 72px; justify-items: end; font-size: 10px; font-weight: 700; letter-spacing: .08em; line-height: 12px; text-transform: uppercase; }
+.s-bento__st > span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 5px; }
+.s-bento__st-wait { color: var(--text-3); opacity: 0; }
+.s-bento__st-wait svg { color: var(--text-4); }
+.s-bento__st-done { color: var(--green); }
+
+/* Face crop avatar: --z = photo width ÷ avatar, --r = photo aspect, --fx/--fy = face centre (0–1) */
+.s-bento__avatar { position: relative; flex-shrink: 0; width: 30px; height: 30px; }
+.s-bento__face { --s: 30px; display: block; width: var(--s); height: var(--s); border-radius: 999px;
+  background-color: var(--mist-deep); background-image: var(--img); background-repeat: no-repeat;
+  background-size: calc(var(--s) * var(--z)) auto;
+  background-position: calc(var(--s) * (0.5 - var(--z) * var(--fx))) calc(var(--s) * (0.5 - var(--z) / var(--r) * var(--fy))); }
+/* India flag badge: saffron / white / green with a navy chakra dot */
+.s-bento__flag { position: absolute; right: -3px; bottom: -3px; width: 13px; height: 13px; border-radius: 999px; border: 1.5px solid #fff;
+  background: radial-gradient(circle, #000080 0 1.1px, transparent 1.4px),
+              linear-gradient(#FF9933 0 36%, #fff 36% 64%, #138808 64%); box-shadow: 0 0 0 .5px rgba(22, 38, 46, .12); }
+
+.s-bento__foot { display: flex; align-items: baseline; justify-content: space-between; padding-top: 12px; border-top: 1px solid rgba(22, 38, 46, .08); }
+.s-bento__foot span { color: var(--text-3); }
+.s-bento__foot b { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+
+/* B · 3-step bar + signature */
+.s-bento__steps { display: flex; gap: 6px; }
+.s-bento__step { flex: 1 1 0; display: flex; flex-direction: column; gap: 6px; }
+.s-bento__step-bar { position: relative; height: 4px; border-radius: 4px; overflow: hidden; background: rgba(22, 38, 46, .10); }
+.s-bento__step-bar b { position: absolute; inset: 0; border-radius: 4px; background: var(--ink); transform-origin: 0 50%; }
+.s-bento__step-label { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; line-height: 14px; }
+.s-bento__step-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--ink); opacity: 0; }
+.s-bento__step:last-child .s-bento__step-dot { opacity: 1; }
+.s-bento__sign { display: flex; flex-direction: column; gap: 4px; padding-top: 2px; }
+.s-bento__sig { display: block; color: var(--ink); }
+.s-bento__sign-rule { height: 1px; background: rgba(22, 38, 46, .18); }
+.s-bento__sign-cap { font-size: 11px; line-height: 14px; color: var(--text-4); }
+
+/* C · filings bar + count */
+.s-bento__count { font-size: 14px; font-weight: 500; line-height: 18px; color: var(--text-4); font-variant-numeric: tabular-nums; }
+.s-bento__count b { font-weight: 600; color: var(--ink); }
+.s-bento__bar { height: 4px; border-radius: 4px; overflow: hidden; background: rgba(22, 38, 46, .10); }
+.s-bento__bar i { display: block; height: 100%; border-radius: 4px; background: var(--ink); transform-origin: 0 50%; }
+
+/* D · benefits-style list with +/− toggles */
+.s-bento__opt { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 10px; }
+.s-bento__opt-bg { position: absolute; inset: 0; z-index: 0; border-radius: 10px; background: var(--bone); opacity: 0; }
+.s-bento__opt > :not(.s-bento__opt-bg) { position: relative; z-index: 1; }
+.s-bento__opt-ic { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 999px; background: var(--bone); }
+.s-bento__opt-label { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 500; line-height: 18px; }
+.s-bento__tog { position: relative; flex-shrink: 0; width: 22px; height: 22px; }
+.s-bento__tog i { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 999px; }
+.s-bento__tog-plus { border: 1px solid rgba(22, 38, 46, .18); color: var(--ink); }
+.s-bento__tog-minus { background: var(--ink); color: #fff; opacity: 0; }
+.s-bento__opt.is-open .s-bento__opt-bg, .s-bento__opt.is-open .s-bento__tog-minus { opacity: 1; }
+.s-bento__opt.is-open .s-bento__tog-plus { opacity: 0; }
+.s-bento__opt.is-open .s-bento__opt-ic { background: #fff; }
+.s-bento__opt.is-open .s-bento__opt-label { font-weight: 600; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .s-bento__card, .s-bento__card--wide { flex: 1 1 100%; }
+  .s-bento__card { display: flex; flex-direction: column; gap: 32px; height: auto; min-height: 460px; }
+  .s-bento__ui, .s-bento__ui--a, .s-bento__ui--d { position: relative; top: auto; right: auto; align-self: flex-end; margin-top: auto; width: 360px; max-width: 100%; }
+}
+@media (max-width: 760px) {
+  .s-bento__head { flex-direction: column; align-items: flex-start; }
+  .s-bento__card { --pad: 22px; border-radius: 24px; min-height: 0; }
+  .s-bento__ui, .s-bento__ui--a, .s-bento__ui--d { align-self: stretch; width: auto; }
+  .s-bento__hint { display: none; }
+}

@@ -1,0 +1,165 @@
+/* 04 Second fold · variant B "Expanding stage".
+   Desktop: pinned 100vh stage. The frame starts as a rounded card under the headline and grows to full bleed
+   (clip-path, scroll-scrubbed), then three states wipe up one after another. Motion lives in the JS timeline. */
+.s-cb { position: relative; }
+.s-cb__pin { position: relative; height: 100vh; min-height: 640px; overflow: hidden; }
+.s-cb__title { position: absolute; left: 0; right: 0; top: clamp(96px, 13vh, 130px); z-index: 1; margin: 0 auto; max-width: 900px; padding-inline: var(--page-pad);
+  text-align: center; font-size: clamp(40px, 4.6vw, 66px); font-weight: 500; letter-spacing: -0.045em; line-height: 1.02; color: var(--ink); }
+
+.s-cb__frame { position: absolute; inset: 0; z-index: 2; overflow: hidden; background: var(--ink);
+  clip-path: inset(var(--ct, 38%) var(--cx, 12%) var(--cb, 6%) var(--cx, 12%) round var(--cr, 36px)); }
+.s-cb__state { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px;
+  padding: 0 clamp(28px, 6.95vw, 100px) clamp(40px, 8vh, 84px); color: var(--paper); }
+.s-cb__state + .s-cb__state { clip-path: inset(100% 0 0 0); }
+.s-cb__bg { position: absolute; inset: 0; z-index: -2; }
+.s-cb__bg.img-slot { transform-origin: 50% 60%; background-color: var(--ink); } /* solid until the photo loads, so earlier states never show through */
+.s-cb__bg--ink { background: var(--ink); }
+.s-cb__bg--ink::after { content: ""; position: absolute; inset: 0; opacity: .06; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.s-cb__shade { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(0deg, rgba(10, 20, 26, .78) 0%, rgba(10, 20, 26, .35) 45%, rgba(10, 20, 26, .1) 100%); }
+
+/* Statement */
+.s-cb__copy { display: flex; flex-direction: column; gap: 16px; max-width: 640px; }
+.s-cb__kicker { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--on-dark); }
+.s-cb__line { margin: 0; font-size: clamp(44px, 5.2vw, 76px); font-weight: 500; letter-spacing: -0.05em; line-height: 1; }
+.s-cb__body { margin: 0; max-width: 520px; font-size: 17px; line-height: 26px; color: var(--on-dark); }
+
+/* UI cards: paper, floating over the stage */
+.s-cb__card { flex-shrink: 0; width: 320px; padding: 20px 22px; border-radius: 22px; background: var(--paper); color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, .6); box-shadow: 0 2px 6px rgba(10, 20, 26, .14), 0 28px 60px -12px rgba(10, 20, 26, .5); }
+.s-cb__card-h { margin: 0; display: flex; justify-content: space-between; align-items: baseline; font-size: 17px; font-weight: 600; line-height: 22px; letter-spacing: -0.01em; }
+.s-cb__card-h span { font-size: 13px; font-weight: 500; color: var(--green); }
+.s-cb__card-sub { margin: 6px 0 0; font-size: 14px; line-height: 20px; color: var(--text-3); }
+
+/* State 1 card: six months of bars that collapse into one short "5 days" bar */
+.s-cb__months { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.s-cb__months li { display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 10px; font-size: 13px; line-height: 16px; color: var(--text-3); }
+.s-cb__months i { display: block; height: 10px; border-radius: 999px; background: rgba(22, 38, 46, .12); transform-origin: 0 50%; }
+.s-cb__months li:nth-child(1) i { width: 22%; } .s-cb__months li:nth-child(2) i { width: 38%; } .s-cb__months li:nth-child(3) i { width: 54%; }
+.s-cb__months li:nth-child(4) i { width: 70%; } .s-cb__months li:nth-child(5) i { width: 86%; } .s-cb__months li:nth-child(6) i { width: 100%; }
+.s-cb__ours { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line);
+  font-size: 15px; font-weight: 600; }
+.s-cb__ours b { padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 600; }
+
+/* State 2 card: names with ticks */
+.s-cb__filings { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.s-cb__filings li { display: flex; justify-content: space-between; align-items: center; font-size: 15px; line-height: 20px; }
+.s-cb__filings svg { width: 18px; height: 18px; fill: none; stroke: var(--green); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Step counter, top-right of the frame */
+.s-cb__steps { position: absolute; right: clamp(28px, 6.95vw, 100px); top: clamp(96px, 13vh, 120px); display: flex; gap: 6px; z-index: 3; }
+.s-cb__steps i { display: block; width: 34px; height: 3px; border-radius: 3px; background: rgba(251, 250, 248, .25); overflow: hidden; }
+.s-cb__steps b { display: block; height: 100%; background: var(--paper); transform: scaleX(0); transform-origin: 0 50%; }
+
+/* Below 900px: no pin, no clip. Title, then the three states as stacked cards. */
+@media (max-width: 899px) {
+  .s-cb__pin { height: auto; min-height: 0; overflow: visible; padding: 96px var(--page-pad) 24px; display: flex; flex-direction: column; gap: 32px; }
+  .s-cb__title { position: static; padding: 0; text-align: left; }
+  .s-cb__frame { position: static; clip-path: none; background: none; display: flex; flex-direction: column; gap: 16px; }
+  .s-cb__state, .s-cb__state + .s-cb__state { position: relative; inset: auto; clip-path: none; flex-direction: column; align-items: flex-start;
+    min-height: 520px; padding: 32px 24px; border-radius: 28px; overflow: hidden; justify-content: space-between; }
+  .s-cb__card { width: 100%; max-width: 340px; }
+  .s-cb__steps { display: none; }
+}
+/* Reduced motion (set by JS): same stacked layout as mobile */
+  .s-cb.is-static .s-cb__pin { height: auto; min-height: 0; overflow: visible; padding: 96px var(--page-pad) 24px; display: flex; flex-direction: column; gap: 32px; }
+  .s-cb.is-static .s-cb__title { position: static; padding: 0; text-align: left; }
+  .s-cb.is-static .s-cb__frame { position: static; clip-path: none; background: none; display: flex; flex-direction: column; gap: 16px; }
+  .s-cb.is-static .s-cb__state, .s-cb.is-static .s-cb__state + .s-cb__state { position: relative; inset: auto; clip-path: none; flex-direction: column; align-items: flex-start;
+    min-height: 520px; padding: 32px 24px; border-radius: 28px; overflow: hidden; justify-content: space-between; }
+  .s-cb.is-static .s-cb__card { width: 100%; max-width: 340px; }
+  .s-cb.is-static .s-cb__steps { display: none; }
+
+
+/* ---- Revision (Logesh): statements at the top, alternating left / right / left; no numbered labels ---- */
+.s-cb__state { display: block; }
+.s-cb__copy { position: absolute; top: clamp(120px, 17vh, 170px); left: clamp(28px, 6.95vw, 100px); }
+.s-cb__state--right .s-cb__copy { left: auto; right: clamp(28px, 6.95vw, 100px); align-items: flex-end; text-align: right; }
+.s-cb__card { position: absolute; right: clamp(28px, 6.95vw, 100px); bottom: clamp(40px, 8vh, 84px); }
+/* Filings: the woman sits left so the statement on the right never covers her face */
+.s-cb__state--filings .s-cb__bg.has-img::before { background-size: 128% auto; background-position: 100% 42%; }
+.s-cb__state--filings .s-cb__shade { background: linear-gradient(270deg, rgba(10, 20, 26, .72) 0%, rgba(10, 20, 26, .25) 45%, rgba(10, 20, 26, 0) 70%),
+  linear-gradient(0deg, rgba(10, 20, 26, .35) 0%, rgba(10, 20, 26, 0) 40%); }
+.s-cb__state:not(.s-cb__state--filings) .s-cb__shade { background: linear-gradient(180deg, rgba(10, 20, 26, .72) 0%, rgba(10, 20, 26, .3) 45%, rgba(10, 20, 26, .15) 100%); }
+
+/* Entity setup: a big soft "versatile club" in the ink, so the screen is never an empty slab */
+.s-cb__mark { position: absolute; left: 50%; top: 58%; translate: -50% -50%; white-space: nowrap; pointer-events: none; user-select: none;
+  font-size: clamp(120px, 17vw, 300px); font-weight: 600; letter-spacing: -0.06em; line-height: 1; color: rgba(185, 199, 206, .12); filter: blur(5px); }
+
+@media (max-width: 899px) {
+  .s-cb__copy, .s-cb__card { position: static; }
+  .s-cb__state--right .s-cb__copy { align-items: flex-start; text-align: left; }
+  .s-cb__state { display: flex; }
+  .s-cb__mark { font-size: 30vw; top: 30%; }
+  .s-cb__state--filings .s-cb__bg.has-img::before { background-size: cover; background-position: 40% 40%; }
+}
+.s-cb.is-static .s-cb__copy, .s-cb.is-static .s-cb__card { position: static; }
+.s-cb.is-static .s-cb__state { display: flex; }
+
+/* Entity setup: our reeded-glass blur (made from the office entrance photo, fx/reeded-18) instead of a flat ink slab */
+.s-cb__bg--glass { background: var(--ink) url("../assets/img/fx/reeded-18.jpg") center / cover no-repeat; transform-origin: 50% 50%; }
+.s-cb__shade--glass { background: linear-gradient(180deg, rgba(10, 20, 26, .62) 0%, rgba(10, 20, 26, .28) 50%, rgba(10, 20, 26, .38) 100%),
+  linear-gradient(90deg, rgba(10, 20, 26, .35) 0%, rgba(10, 20, 26, 0) 55%) !important; }
+
+/* Entity card: once the month bars have shrunk away, the Versatile Club wordmark fills that space */
+.s-cb__brand { position: absolute; left: 22px; right: 22px; top: 52px; bottom: 74px; display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; }
+.s-cb__brand .wordmark { font-size: 40px; line-height: 44px; gap: 6px; }
+.s-cb__brand .wordmark i { width: 10px; height: 10px; transform: translateY(8px); }
+@media (max-width: 899px) { .s-cb__brand { display: none; } }
+.s-cb.is-static .s-cb__brand { display: none; }
+@media (max-width: 899px) { .s-cb__card--months { position: relative; } }
+
+/* Bigger cards: they fill more of the stage (desktop only) */
+@media (min-width: 900px) {
+  .s-cb__card { width: 400px; padding: 26px 28px; border-radius: 26px; }
+  .s-cb__card-h { font-size: 20px; line-height: 26px; }
+  .s-cb__card-h span { font-size: 14px; }
+  .s-cb__card-sub { font-size: 16px; line-height: 24px; }
+  .s-cb__filings { gap: 14px; margin-top: 18px; }
+  .s-cb__filings li { font-size: 17px; line-height: 24px; }
+  .s-cb__filings svg { width: 20px; height: 20px; }
+  .s-cb__card--months { width: min(500px, 36vw); padding: 30px 32px; }
+  .s-cb__months { gap: 12px; margin-top: 20px; }
+  .s-cb__months li { grid-template-columns: 84px 1fr; font-size: 16px; line-height: 20px; }
+  .s-cb__months i { height: 14px; }
+  .s-cb__ours { margin-top: 20px; padding-top: 18px; font-size: 18px; }
+  .s-cb__ours b { padding: 6px 14px; font-size: 15px; }
+  .s-cb__brand { left: 32px; right: 32px; top: 70px; bottom: 92px; }
+  .s-cb__brand .wordmark { font-size: 52px; line-height: 56px; }
+  .s-cb__brand .wordmark i { width: 12px; height: 12px; transform: translateY(10px); }
+}
+
+/* Entity setup only: the months card uses the empty space on the right and reads at a glance */
+@media (min-width: 900px) {
+  .s-cb__card--months { width: clamp(420px, 38vw, 600px); padding: 34px 38px; border-radius: 30px; bottom: clamp(48px, 10vh, 110px); }
+  .s-cb__card--months .s-cb__card-h { font-size: 24px; line-height: 30px; }
+  .s-cb__card--months .s-cb__months { gap: 12px; margin-top: 20px; }
+  .s-cb__card--months .s-cb__months li { grid-template-columns: 90px 1fr; font-size: 17px; line-height: 22px; }
+  .s-cb__card--months .s-cb__months i { height: 16px; }
+  .s-cb__card--months .s-cb__ours { margin-top: 20px; padding-top: 20px; font-size: 18px; }
+  .s-cb__card--months .s-cb__ours b { padding: 6px 14px; font-size: 15px; }
+  .s-cb__card--months .s-cb__brand { left: 34px; right: 34px; top: 70px; bottom: 96px; }
+  .s-cb__card--months .s-cb__brand .wordmark { font-size: clamp(40px, 3.8vw, 56px); line-height: 1.1; }
+  .s-cb__card--months .s-cb__brand .wordmark i { width: 12px; height: 12px; transform: translateY(10px); }
+}
+
+/* ===== Variant "second-fold-brand": step 1 says the brand =====
+   Headline stays at the top; the blurred reeded glass carries a huge faint wordmark; a countdown sits bottom-left
+   (180 -> 5 days, scrubbed with scroll); the months card stays bottom-right. No coral gradients. */
+.s-cb__wm { position: absolute; left: -0.04em; right: 0; bottom: -0.2em; z-index: -1; pointer-events: none; white-space: nowrap;
+  font-size: clamp(160px, 21vw, 320px); font-weight: 600; letter-spacing: -0.06em; line-height: 1; color: rgba(244, 240, 234, .07); }
+.s-cb__count { position: absolute; left: clamp(28px, 6.95vw, 100px); bottom: clamp(40px, 8vh, 84px); margin: 0;
+  display: flex; flex-direction: column; gap: 4px; color: var(--paper); }
+.s-cb__count-l { font-size: 15px; font-weight: 500; line-height: 20px; color: var(--on-dark); }
+.s-cb__count-n { display: flex; align-items: baseline; gap: 16px; }
+.s-cb__num { font-size: clamp(140px, 15vw, 230px); font-weight: 500; letter-spacing: -0.07em; line-height: .86; color: var(--paper);
+  font-variant-numeric: tabular-nums; }
+.s-cb__count-n em { font-style: normal; font-size: clamp(40px, 4.4vw, 64px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+@media (max-width: 899px) {
+  .s-cb__wm { font-size: 120px; }
+  .s-cb__count { position: static; }
+  .s-cb__num { font-size: 120px; }
+}
+.s-cb.is-static .s-cb__count { position: static; }

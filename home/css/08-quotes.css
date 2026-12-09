@@ -1,0 +1,103 @@
+/* 08 Quote wall — row 1 drifts left, row 2 drifts right, 60s seamless loops; hover/focus pauses the row and lifts the card. */
+.s-quotes { padding-top: clamp(96px, 11.1vw, 160px); overflow: clip; display: flex; flex-direction: column; gap: 20px; }
+
+.s-quotes .q-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; padding-bottom: 24px; }
+.s-quotes .q-title { font-size: clamp(40px, 4.45vw, 64px); font-weight: 500; letter-spacing: -0.045em; line-height: 1; color: var(--ink); }
+.s-quotes .q-lede { width: 380px; flex-shrink: 0; font-size: 17px; line-height: 26px; color: var(--text-2); }
+
+.s-quotes .q-rows { display: flex; flex-direction: column; gap: 20px; }
+.s-quotes .q-row { overflow: hidden; padding-block: 10px; margin-block: -10px; } /* room for the hover lift */
+.s-quotes .q-track { display: flex; width: max-content; will-change: transform; animation: q-left 60s linear infinite; }
+.s-quotes .q-row--1 .q-track { animation-delay: -2s; }
+.s-quotes .q-row--2 .q-track { animation-name: q-right; animation-delay: -6s; }
+.s-quotes .q-row:hover .q-track,
+.s-quotes .q-row:focus-within .q-track { animation-play-state: paused; }
+.s-quotes .q-set { display: flex; gap: 16px; padding-right: 16px; flex-shrink: 0; }
+
+@keyframes q-left  { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-33.3333%, 0, 0); } }
+@keyframes q-right { from { transform: translate3d(-33.3333%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+
+/* Quote cards */
+.s-quotes .q-card, .s-quotes .q-vid { flex-shrink: 0; width: var(--w); border-radius: 28px;
+  transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out); }
+.s-quotes .q-row--1 .q-card, .s-quotes .q-row--1 .q-vid { height: 250px; }
+.s-quotes .q-row--2 .q-card, .s-quotes .q-row--2 .q-vid { height: 230px; }
+.s-quotes .q-card:hover, .s-quotes .q-vid:hover, .s-quotes .q-vid:focus-within {
+  transform: translateY(-6px); box-shadow: 0 18px 36px -18px rgba(22, 38, 46, .35); }
+
+.s-quotes .q-card { margin: 0; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; background: var(--paper); color: var(--ink); }
+.s-quotes .q-card--peach { background: var(--peach); }
+.s-quotes .q-card--mist { background: var(--mist-deep); }
+.s-quotes .q-card--mint { background: var(--mint); }
+.s-quotes .q-card--ink { background: var(--ink); color: var(--bone); }
+
+.s-quotes .q-card__text { margin: 0; font-size: 17px; line-height: 26px; }
+.s-quotes .q-card__text--lg { font-size: 18px; line-height: 27px; }
+.s-quotes .q-card__foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.s-quotes .q-card__who { display: flex; flex-direction: column; }
+.s-quotes .q-card__who b { font-size: 14px; font-weight: 600; line-height: 18px; }
+.s-quotes .q-card__who span { font-size: 13px; line-height: 16px; color: var(--text-3); }
+.s-quotes .q-card--mist .q-card__who span { color: #3E6076; }
+.s-quotes .q-card--mint .q-card__who span { color: var(--green); }
+.s-quotes .q-card--ink .q-card__who span { color: var(--on-dark); }
+.s-quotes .q-card__badge { font-size: 11px; font-weight: 600; letter-spacing: .08em; line-height: 14px; color: var(--text-3); white-space: nowrap; }
+.s-quotes .q-card__badge--green { color: var(--green); }
+
+/* Video tiles */
+.s-quotes .q-vid { position: relative; margin: 0; overflow: hidden; isolation: isolate; }
+.s-quotes .q-vid .img-slot { position: absolute; inset: 0; z-index: -1; transition: transform .8s var(--ease-out); }
+.s-quotes .q-vid:hover .img-slot { transform: scale(1.04); }
+.s-quotes .q-vid .img-slot::after { top: 18px; bottom: auto; left: 18px; } /* placeholder tag up top, clear of the play row */
+.s-quotes .q-vid::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, transparent 45%, rgba(10, 20, 26, .55)); }
+.s-quotes .q-vid__foot { position: absolute; left: 18px; right: 18px; bottom: 18px; display: flex; align-items: center; gap: 10px; }
+.s-quotes .q-vid__play { width: 40px; height: 40px; flex-shrink: 0; border-radius: 999px; background: var(--paper); color: var(--ink);
+  display: flex; align-items: center; justify-content: center; transition: transform .3s var(--ease-out), background-color .2s, color .2s; }
+.s-quotes .q-vid__play svg { margin-left: 2px; }
+.s-quotes .q-vid:hover .q-vid__play, .s-quotes .q-vid__play:focus-visible { transform: scale(1.1); background: var(--coral); color: #fff; }
+.s-quotes .q-vid__who { display: flex; flex-direction: column; }
+.s-quotes .q-vid__who b { font-size: 13px; font-weight: 600; line-height: 16px; color: var(--paper); }
+.s-quotes .q-vid__who span { font-size: 11px; line-height: 14px; color: var(--mist); }
+
+@media (max-width: 900px) {
+  .s-quotes .q-head { flex-direction: column; align-items: flex-start; gap: 16px; padding-bottom: 8px; }
+  .s-quotes .q-lede { width: auto; max-width: 480px; }
+  .s-quotes .q-card, .s-quotes .q-vid { width: min(var(--w), 78vw); }
+  .s-quotes .q-vid { width: min(var(--w), 56vw); }
+  .s-quotes .q-row--1 .q-card, .s-quotes .q-row--2 .q-card { height: auto; min-height: 230px; }
+  .s-quotes .q-set { align-items: stretch; }
+  .s-quotes .q-row--1 .q-vid, .s-quotes .q-row--2 .q-vid { height: auto; min-height: 230px; }
+}
+@media (max-width: 480px) {
+  .s-quotes .q-card { padding: 22px; }
+  .s-quotes .q-card__text, .s-quotes .q-card__text--lg { font-size: 16px; line-height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s-quotes .q-track { animation: none; }
+  .s-quotes .q-row { overflow-x: auto; scroll-snap-type: x mandatory; }
+  .s-quotes .q-set[inert] { display: none; }
+  .s-quotes .q-set > * { scroll-snap-align: start; }
+}
+
+/* Video cards: the real YouTube thumbnail from "Top Voices by Versatile". Hover keeps the thumbnail still
+   (no zoom, no autoplay); a click opens the video on YouTube in a new tab. */
+.s-quotes a.q-vid { display: block; color: inherit; text-decoration: none; }
+.s-quotes .q-vid__thumb { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.s-quotes .q-vid:hover .q-vid__thumb { transform: none; }
+.s-quotes .q-vid__play { display: flex; align-items: center; justify-content: center; }
+.s-quotes .q-vid:hover .q-vid__play, .s-quotes .q-vid:focus-visible .q-vid__play { transform: none; background: var(--paper); color: var(--ink); }
+.s-quotes .q-vid:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* The client videos are vertical clips inside a 16:9 thumbnail (pillarboxed). Zoom so the clip fills the card. */
+.s-quotes .q-vid__thumb { inset: auto; left: 50%; top: 40%; width: 345%; height: auto; max-width: none; object-fit: fill; transform: translate(-50%, -40%); }
+.s-quotes .q-vid:hover .q-vid__thumb { transform: translate(-50%, -40%); }
+/* Exact fit: each thumbnail is scaled so only the upright clip (no white pillarbox) fills the whole card.
+   --tw = thumbnail width, --tl = left shift, --tt = top shift (all relative to the card width). */
+.s-quotes .q-vid__thumb { inset: auto; left: var(--tl); top: 0; width: var(--tw); height: auto; max-width: none; margin-top: var(--tt); transform: none; object-fit: fill; }
+.s-quotes .q-vid:hover .q-vid__thumb { transform: none; }
+
+/* Company logo in place of the badge where we have the client's real logo */
+.s-quotes .q-card__logo { display: block; height: 18px; width: auto; flex-shrink: 0; }
+.s-quotes .q-card--ink .q-card__logo { filter: brightness(0) invert(1); }
+/* Company logo on a video card (Open Theatre), top-right over the clip, softly shadowed so it reads on any frame */
+.s-quotes .q-vid__logo { position: absolute; top: 14px; right: 14px; z-index: 2; width: 74px; height: auto; padding: 6px 8px; border-radius: 10px;
+  background: rgba(22, 38, 46, .62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
