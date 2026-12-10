@@ -1,0 +1,22 @@
+/* 14 · Phone layout (≤600px), matching the "Homepage V2 · Mobile 390" board in Paper.
+   Loads last, so it only adjusts what the section files leave for phones. */
+@media (max-width: 600px) {
+  /* Hero: the four points come back as a 2×2 grid along the bottom of the film */
+  .s-hero__points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; padding: 40px 18px 18px; }
+  .s-hero__points li { max-width: none; padding-top: 9px; font-size: 12px; line-height: 17px; }
+
+  /* Story: shorter photos so the step copy and its photo fit one screen together */
+  .s-story__inline { aspect-ratio: 4 / 3.4; }
+
+  /* Verify: photos in a loose staggered mosaic instead of a flat grid */
+  .s-field__tiles { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .s-field__tiles > :nth-child(even) { margin-top: 28px; margin-bottom: -28px; }
+  .s-field__tiles { padding-bottom: 28px; }
+
+  /* Quotes: each row is swiped by hand (snaps card by card); no auto-scroll fighting the thumb */
+  .s-quotes .q-track { animation: none; }
+  .s-quotes .q-row { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: var(--page-pad); scroll-padding-inline: var(--page-pad); }
+  .s-quotes .q-row::-webkit-scrollbar { display: none; }
+  .s-quotes .q-set[inert] { display: none; }
+  .s-quotes .q-set > * { scroll-snap-align: start; }
+}
