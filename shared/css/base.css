@@ -122,3 +122,6 @@ html:not(.js) :is(.pills__pill, .pills__track) { display: none; } html:not(.js) 
   .wait, .wait-lift, .wait-bars { opacity: 1; transform: none; clip-path: none; }
 }
 @media print { .wait, .wait-bars { opacity: 1; transform: none; clip-path: none; } }
+
+/* The real G2 logo. Pages write <i aria-hidden="true">G2</i>; tools/build.py adds the class. Each page keeps its own size and place. */
+i.g2-logo { background: url(../img/g2.svg) center / 100% 100% no-repeat, radial-gradient(circle closest-side, #fff 94%, transparent 96%) !important; font-size: 0 !important; color: transparent !important; }
