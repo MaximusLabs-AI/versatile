@@ -201,7 +201,7 @@ main > .fit-sec { padding-bottom: 112px; } .fit { display: flex; flex-direction:
 .sits { display: grid; grid-template-columns: 460fr 708fr; gap: 72px; } .sits h3 { font-size: 30px; line-height: 37px; } .sits ul { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 32px; } .sits li { padding-top: 18px; border-top: 1px solid var(--line); font-size: 20px; font-weight: 600; line-height: 30px; color: var(--ink); }
 
 /* Arrival: added by the script, only to blocks still below the screen */
-.p-wait { opacity: 0; transform: translateY(32px); } .p-in { transition: opacity .8s var(--in), transform .9s var(--in); }
+
 .p-hold .meas { clip-path: inset(0 0 0 100% round 12px); } .p-hold .ee .meas { clip-path: inset(0 100% 0 0 round 12px); } .p-hold .has b, .p-hold .inv__bar ~ table tbody b { opacity: 0; } .p-hold .inv__bar i { clip-path: inset(0 0 100% 0); }
 .p-grow .meas { clip-path: inset(0 round 12px); transition: clip-path .7s var(--ease) calc(var(--k) * .7s); } .p-grow .has b { transition: opacity .3s var(--ease) calc(.6s + var(--k) * .7s); }
 .p-grow .inv__bar i { clip-path: inset(0); transition: clip-path .7s var(--ease); } .p-grow .inv__bar .b { transition-delay: .7s; } .p-grow .inv__bar .c { transition-delay: 1.4s; } .p-grow .inv__bar .d { transition-delay: 2.1s; } .p-grow tbody [style] b { transition: opacity .3s var(--ease) calc(.6s + var(--k) * .7s); }
@@ -265,7 +265,7 @@ main > .fit-sec { padding-bottom: 112px; } .fit { display: flex; flex-direction:
 }
 @media (max-width: 599px) { .intro__pic img { inset: -2% auto auto -7.9%; width: 117.2%; height: 110%; } .askwho .pic img { inset: -7.5% auto auto -6.3%; width: 134.9%; height: 118.75%; } }
 @media (min-width: 600px) and (max-width: 900px) { .moved { background-size: cover, cover; } .hero__pic { background-size: auto, auto, cover; } }
-@media (prefers-reduced-motion: reduce) { .js .steps { transition: none; } .p-wait, .p-hold .has b, .p-hold tbody b { opacity: 1; transform: none; } .p-hold .meas, .p-hold .ee .meas, .p-hold .inv__bar i { clip-path: none; } }
+@media (prefers-reduced-motion: reduce) { .js .steps { transition: none; } .p-hold .has b, .p-hold tbody b { opacity: 1; transform: none; } .p-hold .meas, .p-hold .ee .meas, .p-hold .inv__bar i { clip-path: none; } }
 
 /* This page's version of the shared call form, guide and questions, as drawn on its boards */
 .fields :is(input, select, textarea) { border-color: #16262E99; } .sec.lead-sec { padding-block: 120px; --g: var(--bone); } .lf .h2 { max-width: 500px; }

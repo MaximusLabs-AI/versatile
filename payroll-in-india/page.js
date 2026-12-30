@@ -90,19 +90,13 @@
   });
   second(); wide.addEventListener('change', second);
 
-  // Arrivals, once
+  // The two charts draw once; everything else arrives through shared/js/motion.js
   if (!calm.matches && 'IntersectionObserver' in window) {
     const below = el => el.getBoundingClientRect().top > innerHeight;
     const once = (els, margin, go) => {
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { io.unobserve(e.target); go(e.target); } }), { rootMargin: margin });
       els.forEach(el => io.observe(el));
     };
-    const blocks = $$('.month-sec > *, .scope-sec > *, .cost-sec > *, .rules-sec > *, .fit-sec > *, .askwho > *, .say-sec > *, .reg-sec > *, .gopen, .faq-sec .head, .longer, .faq__cta').filter(below);
-    blocks.forEach(el => el.classList.add('p-wait'));
-    once(blocks, '0px 0px -8% 0px', el => {
-      el.classList.add('p-in'); el.classList.remove('p-wait');
-      setTimeout(() => el.classList.remove('p-in'), 1000);
-    });
     const grow = $$('[data-grow]').filter(el => below(el) && !el.closest('.guide'));
     grow.forEach(el => el.classList.add('p-hold'));
     once(grow, '0px 0px -30% 0px', el => { el.classList.add('p-grow'); el.classList.remove('p-hold'); });

@@ -57,7 +57,7 @@ main .on-dark .da-head p, .on-dark .da-head p { color: var(--bone); } .on-dark .
 .da-bar { position: relative; display: block; max-width: 700px; height: 30px; } .da-bar i { position: absolute; left: 0; top: 0; width: calc(100% * var(--v) / 699); height: 100%; border-radius: 9px; background: #EFDCD1; }
 .da-ans .out, .chart .bars .out { background: none; border: 2px solid #EFDCD1; } .is-vc .da-bar i, .is-vc .da-days i { background-color: var(--coral); } .is-vc .da-bar .out { background: none; border-color: var(--coral); }
 .da-days { display: flex; gap: 6px; } .da-days i { width: 40px; height: 30px; border-radius: 9px; background: #EFDCD1; } .da-days .open { width: 86px; border-right: 0; border-radius: 9px 0 0 9px; }
-.is-held :is(.da-bar, .da-days) { clip-path: inset(0 100% 0 0); } .is-drawing :is(.da-bar, .da-days) { animation: da-draw .7s var(--ease) both; } @keyframes da-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.is-drawing dl > .is-on { animation: m-step .24s var(--ease) backwards; } .is-drawing .da-ans:nth-child(2) dl > .is-on { animation-delay: 60ms; } .is-drawing .da-ans:nth-child(3) dl > .is-on { animation-delay: .12s; } .is-drawing .da-ans:nth-child(n + 4) dl > .is-on { animation-delay: .18s; } .is-drawing :is(.da-bar, .da-days) { animation: da-draw .7s var(--ease) both; } @keyframes da-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 
 /* Fees */
 .da-cost { padding: 128px var(--side); background: var(--bone); } .da-cost .h2 { max-width: 540px; }
@@ -66,7 +66,7 @@ main .on-dark .da-head p, .on-dark .da-head p { color: var(--bone); } .on-dark .
 .da-fees__n { position: absolute; left: 40px; top: 92px; width: 340px; font-size: 16px; line-height: 24px; color: var(--body); }
 .da-chart { margin-top: auto; padding-left: 22.826%; border-bottom: 1px solid #16262E66; } .da-chart ul { display: none; } .da-chart__b { display: grid; grid-template-columns: repeat(4, 1fr); height: 400px; } .da-chart__b > div { display: flex; align-items: flex-end; gap: 6px; height: 100%; } .da-chart__b b { display: none; }
 .da-chart i { width: 25.35%; height: max(4px, var(--h)); border-radius: 10px 10px 0 0; background: var(--coral); transition: clip-path .7s var(--ease) calc(var(--row) * .12s); clip-path: inset(0); } .da-chart i:nth-child(2) { background: #8F3F26; } .da-chart i:nth-child(3) { background: var(--ink); } .da-chart .low { border-radius: 3px 3px 0 0; }
-.da-chart.is-wait i { clip-path: inset(100% 0 0); transition: none; }
+
 .da-fees table { display: grid; grid-auto-flow: column; grid-template: repeat(4, auto) / 168fr repeat(4, 142fr); margin-top: -30px; } .da-fees :is(thead, tbody, tr) { display: contents; }
 .da-fees :is(th, td) { display: flex; align-items: center; padding-block: 15px; border-top: 1px solid var(--line); font-size: 22px; font-weight: 500; line-height: 29px; letter-spacing: -.03em; } .da-fees tr > :first-child { padding-block: 16px; border: 0; font-size: 18px; font-weight: 600; line-height: 28px; letter-spacing: 0; } .da-fees tr > :nth-child(2) { font-weight: 600; }
 .da-fees thead th { gap: 10px; font-size: 16px !important; font-weight: 600; line-height: 24px !important; letter-spacing: 0; } .da-fees thead th:first-child { font-weight: 400; color: var(--body); }

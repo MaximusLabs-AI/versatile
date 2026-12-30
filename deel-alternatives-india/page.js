@@ -13,7 +13,7 @@
     els.forEach(([el, watch]) => { if (watch.getBoundingClientRect().top < innerHeight * .75) return; el.classList.add("is-wait"); io.observe(watch); });
     addEventListener("beforeprint", () => els.forEach(([el]) => el.classList.remove("is-wait")));
   };
-  grow([...$$("[data-reach]").map((b) => [b, $(".da-reach", b)]), ...$$("[data-rise]").map((c) => [c, c])]);
+  grow([...$$("[data-reach]").map((b) => [b, $(".da-reach", b)])]);
 
   /* Column names: tighter, with a line above and below, while they stay under the header */
   const list = $(".da-list"), first = $("thead", list);
@@ -25,7 +25,7 @@
   let on = 0, t, d;
   const put = (n) => rows.forEach((r) => r.classList.toggle("is-on", +r.dataset.q === n));
   const slide = () => { const b = tabs[on], w = box.clientWidth, h = box.clientHeight; mark.style.clipPath = `inset(${b.offsetTop}px ${w - b.offsetLeft - b.offsetWidth}px ${h - b.offsetTop - b.offsetHeight}px ${b.offsetLeft}px round 28px)`; };
-  const draw = () => { clearTimeout(d); panel.classList.remove("is-drawing", "is-held"); void panel.offsetWidth; panel.classList.add("is-drawing"); d = setTimeout(() => panel.classList.remove("is-drawing"), 750); };
+  const draw = () => { clearTimeout(d); panel.classList.remove("is-drawing"); void panel.offsetWidth; panel.classList.add("is-drawing"); d = setTimeout(() => panel.classList.remove("is-drawing"), 750); };
   const pick = (n, focus) => {
     if (n === on) return;
     on = n; tabs.forEach((b, i) => { b.setAttribute("aria-selected", String(i === n)); b.tabIndex = i === n ? 0 : -1; }); if (focus) tabs[n].focus();
@@ -48,9 +48,4 @@
     if (n === undefined) return; e.preventDefault(); pick((n + tabs.length) % tabs.length, true);
   });
   let wNow = innerWidth; addEventListener("resize", () => { if (innerWidth !== wNow) { wNow = innerWidth; fit(); } }); document.fonts?.ready.then(fit);
-  if (!still.matches && "IntersectionObserver" in window && panel.getBoundingClientRect().top > innerHeight * .75) {
-    panel.classList.add("is-held");
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting || e.boundingClientRect.top < 0)) { io.disconnect(); if (panel.classList.contains("is-held")) draw(); } }, { rootMargin: "0px 0px -25% 0px" });
-    io.observe(panel); addEventListener("beforeprint", () => panel.classList.remove("is-held"));
-  }
 })();

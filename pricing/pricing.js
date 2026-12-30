@@ -16,7 +16,6 @@
       if (still.matches) return;
       const after = items.map(i => i.offsetHeight);
       items.forEach((i, n) => { if (before[n] !== after[n]) i.animate([{ height: before[n] + 'px', overflow: 'clip' }, { height: after[n] + 'px', overflow: 'clip' }], { duration: 300, easing: EASE }); });
-      if (!was) $$('[data-acc-body]', item).forEach(b => b.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: EASE }));
     };
     const build = () => {
       const on = !only || phone.matches;
@@ -66,7 +65,6 @@
         segs.forEach(s => { s.style.width = s.dataset.w; });
       });
       from.classList.remove('is-on'); to.classList.add('is-on'); at = i; mark();
-      $$('.tot', to).forEach(t => { t.classList.remove('fade'); void t.offsetWidth; t.classList.add('fade'); });
     };
     bar.addEventListener('keydown', e => {
       const n = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: btns.length - 1 }[e.key]; if (n === undefined) return;
@@ -94,16 +92,6 @@
     };
     addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(draw); } }, { passive: true });
     addEventListener('resize', size); still.addEventListener('change', size); document.fonts?.ready.then(size); size();
-  }
-
-  /* Arrivals: once, only for things still below the screen */
-  if (!still.matches && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-    const wait = (el, c) => { if (el && el.getBoundingClientRect().top > innerHeight) { el.classList.add(c); io.observe(el); } };
-    $$('.px.sec > *').forEach(el => { if (!el.matches('.hold, .ten') && !el.querySelector('.hold')) wait(el, 'rise-in'); });
-    $$('.ten > *').forEach(el => wait(el, 'rise-in')); if (hold && !hold.classList.contains('is-held') && phone.matches) $$('.flow > li', hold).forEach(el => wait(el, 'rise-in')); 
-    $$('[data-bars] tbody').forEach(t => { [...t.rows].forEach((r, i) => r.style.setProperty('--d', i * .7 + 's')); wait(t, 'grow-in'); });
-    wait($('.vs__us'), 'lift-in');
   }
 
   /* 13: mark the first section in the contents list as soon as the guide opens */

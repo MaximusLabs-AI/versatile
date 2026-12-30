@@ -4,7 +4,7 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches, phone = matchMedia("(max-width: 900px)");
 
   /* Each row waits until its top reaches 70% of the screen height, then both answers slide in together, once.
-     The deposit bars wait the same way until they are in view. */
+     The deposit bars and every other block come from shared/js/motion.js. */
   const once = (els, cls, margin) => {
     if (still || !("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -14,7 +14,6 @@
     els.filter((el) => el.getBoundingClientRect().top > innerHeight * .7).forEach((el) => { el.classList.add(cls); io.observe(el); });
   };
   once($$(".d-vs tbody tr"), "d-side", "0px 0px -30% 0px");
-  once($$(".d-dep tbody"), "d-rise", "0px 0px -25% 0px");
 
   /* Phone: the header leaves while the names strip is stuck, so one bar shows. Desktop: a hairline closes the stuck strip */
   const rows = $(".d-rows"), desk = $(".d-names--desk");

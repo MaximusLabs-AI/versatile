@@ -81,8 +81,6 @@
 .side .tot th { grid-area: 2 / 1; align-items: center; } .side .tot span { grid-area: 2 / 2; font-weight: 400; color: #46585F; justify-self: start; }
 .sbar { display: flex; } .sbar i { flex: 0 1 auto; background: var(--c); border-radius: 4px; }
 .sbar.sliding i { transition: width .7s var(--ease); }
-.tot.fade { animation: px-fade .3s var(--ease); }
-@keyframes px-fade { from { opacity: 0; } }
 .ctc, .own { border-top: 1px solid var(--ink); } .own { border-top-color: var(--line); }
 .ctc__d { display: flex; flex-wrap: wrap; }
 .ctc__g { background: #C98F72; display: flex; flex-direction: column; justify-content: center; }
@@ -307,7 +305,7 @@ html:not(.js) .q { background: #EFDCD1; border: 0; margin-bottom: 8px; }
   .tower { display: none; } .cost tbody tr { display: block; padding-block: 18px; border-top: 1px solid var(--line); } .cost .g { font-size: 16px; font-weight: 500; line-height: 22px; color: #46585F; }
   .cost td { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 9px; margin-top: 10px; } .cost td b { font-size: 30px; font-weight: 600; line-height: 35px; letter-spacing: -.015em; } .cost td span { font-size: 17px; line-height: 24px; } .cost tbody tr:nth-child(3) td b { font-size: 46px; line-height: 50px; letter-spacing: -.025em; }
   .cost td::after { content: ""; grid-column: 1 / -1; margin-top: 10px; width: calc(var(--w) * 100%); height: 14px; border-radius: 5px; background: #16262E; } .cost td:nth-child(4)::after { background: #E47159; } .cost td b { margin-right: 0; } .cost td { row-gap: 0; }
-  .js .cost:not([data-col="1"]) td:nth-child(3), .js .cost:not([data-col="2"]) td:nth-child(4), .js .cost[data-col] td:nth-child(2) { display: none; } .js .cost[data-col="0"] td:nth-child(2) { display: grid; } .cost.sw td { animation: px-fade .3s var(--ease); }
+  .js .cost:not([data-col="1"]) td:nth-child(3), .js .cost:not([data-col="2"]) td:nth-child(4), .js .cost[data-col] td:nth-child(2) { display: none; } .js .cost[data-col="0"] td:nth-child(2) { display: grid; } .cost.sw td { animation: m-step .24s var(--ease) backwards; } .cost.sw tr:nth-child(2) td { animation-delay: 60ms; } .cost.sw tr:nth-child(3) td { animation-delay: .12s; } .cost.sw tr:nth-child(4) td { animation-delay: .18s; }
   html:not(.js) .cost td::before { content: attr(data-l); grid-column: 1 / -1; font-size: 15px; line-height: 21px; }
   .cost__say { font-size: 17px; line-height: 27px; }
 
@@ -362,11 +360,6 @@ html:not(.js) .q { background: #EFDCD1; border: 0; margin-bottom: 8px; }
 }
 
 /* ---------- motion ---------- */
-.js .grow-in .fb { transform: scaleX(0); } .js .grow-in td b { opacity: 0; }
-.js .grow-in.on .fb { transform: none; transition: transform .7s var(--ease) var(--d, 0s); } .js .grow-in.on td b { opacity: 1; transition: opacity .3s var(--ease) calc(var(--d, 0s) + .7s); }
-.js .lift-in { transform: scale(.94); } .js .lift-in.on { transform: none; transition: transform .5s var(--ease); }
-.js .rise-in { opacity: 0; transform: translateY(32px); } .js .rise-in.on { opacity: 1; transform: none; transition: opacity .8s var(--in) var(--d, 0s), transform .9s var(--in) var(--d, 0s); }
-@media (prefers-reduced-motion: reduce) { .js .grow-in .fb, .js .lift-in, .js .rise-in { transform: none; opacity: 1; } .js .grow-in td b { opacity: 1; } }
 @media (min-width: 901px) { .flow .base span { transition: opacity .3s var(--ease); } .flow.late .base span { opacity: 0; } }
 
 /* 12 and 13: the shared call form and guide, in this page's board colours and sizes */
