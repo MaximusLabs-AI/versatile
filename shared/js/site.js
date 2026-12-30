@@ -84,33 +84,139 @@
     addEventListener("beforeprint", () => ins.forEach((el) => el.classList.remove("wait" + cls(el))));
   }
 
-  /* 4. Header: menus open on hover or click, Esc closes. Phone sheet locks the page behind it. */
+  /* 4. Header. One white panel slides from menu to menu; each menu's words sit in their own .mega inside the item, so Tab order is natural.
+     Opens on hover, click and Enter. Closes 150ms after the pointer has left, on Escape, on a click outside and when the keyboard moves on.
+     Photos are kept in <template> and load the first time a menu opens. Phone sheet locks the page behind it. */
   const nav = $(".nav");
   if (nav) {
-    const items = $$(".nav__item", nav), hover = matchMedia("(hover: hover)").matches, menu = $(".nav__menu", nav), sheet = $(".sheet", nav);
-    let t;
-    const set = (it) => items.forEach((x) => { x.classList.toggle("is-open", x === it); $(".nav__link", x).setAttribute("aria-expanded", String(x === it)); });
-    items.forEach((it) => {
-      let mouse = false;
-      const b = $(".nav__link", it);
-      b.addEventListener("click", (e) => set(it.classList.contains("is-open") && !(mouse && e.detail) ? null : it));
-      if (hover) {
-        it.addEventListener("mouseenter", () => { clearTimeout(t); mouse = true; set(it); });
-        it.addEventListener("mouseleave", () => { mouse = false; t = setTimeout(set, 160); });
-      }
-      it.addEventListener("focusout", (e) => { if (e.relatedTarget && !it.contains(e.relatedTarget) && it.classList.contains("is-open")) set(null); });
+    const items = $$(".nav__item", nav), megas = items.map((it) => $(".mega", it)), words = items.map((it) => $(".nav__link", it)), menu = $(".nav__menu", nav), sheet = $(".sheet", nav);
+    const add = (c) => { const d = document.createElement("div"); d.className = c; d.setAttribute("aria-hidden", "true"); nav.prepend(d); return d; };
+    const tip = add("nav__tip"), panel = add("nav__panel"), dim = add("nav__dim"), EASE = "cubic-bezier(.22, 1, .36, 1)";
+    let at = -1, runs = [], shut = 0, turn = 0, near = false, touch = false, trail = [];
+
+    /* the links inside each menu, the highlight that glides between them, and the picture that follows */
+    const fade = (el, ms = 300) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, easing: "ease-out" });
+    const fill = (el) => $$("template", el).forEach((x) => x.replaceWith(x.content));
+    const sets = megas.map((m, n) => {
+      const box = $(".mega__in", m), links = $$(".mega__item", m), glow = document.createElement("span"); glow.className = "mega__glow"; box.prepend(glow);
+      const set = { links, home: n === 3 ? null : $(".is-first", m) || links[0], load() {}, show() {} };
+      set.pick = (a, slow = true) => {
+        if (!a) { glow.classList.remove("is-on"); set.show(null, false); return; }
+        const b = box.getBoundingClientRect(), r = a.getBoundingClientRect(), was = glow.classList.contains("is-on");
+        if (!was || !slow || still.matches) glow.style.transition = was && slow ? "" : "none";
+        Object.assign(glow.style, { transform: `translate(${r.left - b.left}px, ${r.top - b.top}px)`, width: r.width + "px", height: r.height + "px" });
+        glow.classList.add("is-on"); glow.offsetWidth; glow.style.transition = "";
+        if (!was && slow && !still.matches) fade(glow, 180);
+        set.on = a; set.show(a, slow);
+      };
+      links.forEach((a) => { a.addEventListener("pointerenter", (e) => e.pointerType !== "touch" && at === n && set.pick(a)); a.addEventListener("focus", () => at === n && set.pick(a)); });
+      return set;
     });
+    { /* Employ: each photo fades in over the last one, however fast the pointer moves */
+      const set = sets[0], box = $(".mega__photo", megas[0]), shot = $(".mega__shot", box), text = $(".mega__words", box), pics = [...$("template", box).content.querySelectorAll("img")];
+      const lines = set.links.map((a) => { const d = document.createElement("div"), b = document.createElement("b"), s = document.createElement("span"); b.textContent = $(".mega__title", a).textContent; s.textContent = $(".mega__desc", a).textContent; d.append(b, s); text.append(d); return d; });
+      let want = -1, ready = false;
+      set.load = () => { if (!ready) { ready = true; const p = new Image(); p.onload = p.onerror = () => pics.forEach((x) => (new Image().src = x.getAttribute("src"))); p.src = pics[0].getAttribute("src"); } };
+      set.show = (a, slow) => {
+        const n = set.links.indexOf(a); if (n < 0 || n === want) return; want = n;
+        lines.forEach((l, i) => l.classList.toggle("is-on", i === n));
+        const p = document.importNode(pics[n], true), put = () => {
+          if (want !== n) return;
+          shot.append(p); const tidy = () => { while (p.isConnected && shot.firstChild !== p) shot.firstChild.remove(); };
+          slow ? fade(p).finished.then(tidy, () => {}) : tidy();
+        };
+        p.decode().then(put, () => {});
+      };
+    }
+    { /* Compare: only prices our own pages give with a date get a picture */
+      const all = $$("[data-rival]", megas[1]);
+      sets[1].show = (a) => { const n = a.dataset.rivalIs || "deel"; all.forEach((d) => { const on = d.dataset.rival === n; if (on && !d.classList.contains("is-on")) fade(d); d.classList.toggle("is-on", on); }); };
+    }
+    { /* Solutions: a working hour there, and the same moment in India, worked out for today so summer time is always right */
+      const box = $(".mega__clocks", megas[2]), times = $(".mega__times", box), there = $("[data-there]", box), city = $("[data-city]", box), india = $("[data-india]", box);
+      const local = (ms, zone) => { const o = {}; new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(ms).forEach((p) => (o[p.type] = +p.value)); return Date.UTC(o.year, o.month - 1, o.day, o.hour, o.minute); };
+      const say = (ms) => { const d = new Date(ms), h = d.getUTCHours(); return `${h % 12 || 12}:${String(d.getUTCMinutes()).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`; };
+      sets[2].load = () => fill($(".mega__shot", box));
+      sets[2].show = (a, slow) => {
+        if (!a.dataset.clock) return;
+        const [zone, name, hour] = a.dataset.clock.split(","), day = Math.floor(local(Date.now(), zone) / 864e5) * 864e5, wall = day + hour * 36e5;
+        let t = wall; for (let i = 0; i < 2; i++) t += wall - local(t, zone);
+        const next = [say(wall), name + ", today", say(local(t, "Asia/Kolkata"))]; if (next[1] === city.textContent && next[2] === india.textContent) return;
+        [there.textContent, city.textContent, india.textContent] = next; if (slow) fade(times);
+      };
+    }
+    { /* Resources: the case study under the pointer is the wide one */
+      const all = $$(".mega__case", megas[3]), wide = (a) => all.forEach((x) => x.classList.toggle("is-on", x === a));
+      sets[3].load = () => fill($(".mega__cases", megas[3]));
+      sets[3].show = (a) => a || wide(all[0]);
+      all.forEach((a) => { a.addEventListener("pointerenter", (e) => e.pointerType !== "touch" && wide(a)); a.addEventListener("focus", () => wide(a)); });
+    }
+
+    /* the panel */
+    const spot = (el) => { const n = nav.getBoundingClientRect(), r = el.getBoundingClientRect(); return { left: r.left - n.left, top: r.top - n.top, width: r.width, height: r.height }; };
+    const px = (r) => ({ left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+    const cut = (m, r) => ({ clipPath: `inset(${r.top - m.top}px ${m.left + m.width - r.left - r.width}px ${m.top + m.height - r.top - r.height}px ${r.left - m.left}px round 24px)` });
+    const place = (n, was) => {
+      const from = spot(panel), tipFrom = spot(tip).left, to = spot(megas[n]), w = spot(words[n]), tipTo = w.left + w.width / 2 - 14;
+      runs.forEach((r) => r.cancel()); runs = [];
+      Object.assign(panel.style, px(to)); tip.style.left = tipTo + "px";
+      if (was === null || still.matches) return;
+      from.top = to.top;
+      const go = (el, a, b) => runs.push(el.animate([a, b], { duration: 300, easing: EASE }));
+      go(panel, px(from), px(to)); go(tip, { left: tipFrom + "px" }, { left: tipTo + "px" });
+      [n, was].forEach((i) => { if (i >= 0) { const m = spot(megas[i]); go(megas[i], cut(m, from), cut(m, to)); } });
+    };
+    const show = (n) => {
+      clearTimeout(shut); clearTimeout(turn); shut = turn = 0;
+      if (n === at) return;
+      const was = at, seen = was >= 0 || getComputedStyle(panel).opacity > 0.05; at = n;
+      if (n >= 0) { sets[n].load(); sets[n].pick(sets[n].home, false); place(n, seen ? was : null); }
+      else near = false;
+      nav.classList.toggle("is-moving", n >= 0 && seen);
+      items.forEach((it, i) => { it.classList.toggle("is-open", i === n); words[i].setAttribute("aria-expanded", String(i === n)); });
+      nav.classList.toggle("is-open", n >= 0);
+      if (n >= 0 && still.matches) (seen ? [megas[n]] : [megas[n], panel, tip, dim]).forEach((el) => fade(el, 150));   /* reduced motion: a plain fade */
+      megas.forEach((m, i) => { if (i !== n) { m.style.setProperty("--fx", n < 0 ? "0px" : i < n ? "-20px" : "20px"); m.style.setProperty("--fy", n < 0 ? "-8px" : "0px"); } });
+    };
+
+    /* the pointer: safe on the menu words, in the panel and in the strip between them */
+    const safe = (x, y) => {
+      const a = words[0].getBoundingClientRect(), z = words[words.length - 1].getBoundingClientRect(), m = megas[at].getBoundingClientRect(), inX = x >= m.left && x <= m.right;
+      return (y >= 0 && y <= m.top && x >= a.left - 16 && x <= z.right + 6) || (inX && y >= a.bottom - 8 && y <= m.bottom);
+    };
+    const later = () => { if (!shut) shut = setTimeout(() => { shut = 0; if (at >= 0 && !$(":focus-visible", megas[at])) show(-1); }, 150); };
+    document.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      trail.push([e.timeStamp, e.clientX, e.clientY]); while (trail.length > 1 && e.timeStamp - trail[0][0] > 80) trail.shift();
+      if (at < 0) return;
+      if (safe(e.clientX, e.clientY)) { near = true; clearTimeout(shut); shut = 0; } else if (near) later();
+    }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", () => { if (at >= 0 && near) later(); });
+    document.addEventListener("pointerdown", (e) => (touch = e.pointerType === "touch"), true);
+    words.forEach((b, n) => {
+      b.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "touch") return;
+        clearTimeout(turn); clearTimeout(shut); shut = 0; near = true;
+        const p = trail[0] || [0, e.clientX, e.clientY], dx = Math.abs(e.clientX - p[1]), dy = e.clientY - p[2];
+        if (at >= 0 && at !== n && dy > 2 && dy > dx * 0.25) turn = setTimeout(() => show(n), 160);   /* on the way down to the open panel: wait */
+        else show(n);
+      });
+      b.addEventListener("pointerleave", () => clearTimeout(turn));
+      b.addEventListener("click", (e) => show(at === n && (!e.detail || touch) ? -1 : n));
+      items[n].addEventListener("focusout", (e) => { if (at === n && e.relatedTarget && !items[n].contains(e.relatedTarget)) show(-1); });
+    });
+    document.addEventListener("click", (e) => { if (at >= 0 && (e.target === dim || !nav.contains(e.target))) show(-1); });
+    addEventListener("resize", () => { if (at < 0) return; if (!words[0].offsetWidth) return show(-1); place(at, null); if (sets[at].on && $(".mega__glow.is-on", megas[at])) sets[at].pick(sets[at].on, false); });
+    addEventListener("pageshow", (e) => e.persisted && show(-1));
     const sheetTo = (on) => { menu.setAttribute("aria-expanded", String(on)); menu.setAttribute("aria-label", on ? "Close menu" : "Open menu"); sheet.hidden = !on; nav.classList.toggle("is-sheet-open", on); document.body.classList.toggle("is-locked", on); };
     menu.addEventListener("click", () => sheetTo(sheet.hidden));
     const ds = $$("details", sheet);
     ds.forEach((d) => d.addEventListener("toggle", () => d.open && ds.forEach((o) => { if (o !== d) o.open = false; })));
     $$("a", sheet).forEach((a) => a.addEventListener("click", () => sheetTo(false)));
     matchMedia("(min-width: 1025px)").addEventListener("change", (m) => m.matches && sheetTo(false));
-    document.addEventListener("click", (e) => { if (!nav.contains(e.target)) set(null); });
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Escape") return;
-      const o = items.find((x) => x.classList.contains("is-open"));
-      if (o) { const had = o.contains(document.activeElement); set(null); if (had) $(".nav__link", o).focus(); }
+      if (at >= 0) { const o = items[at], had = o.contains(document.activeElement); show(-1); if (had) $(".nav__link", o).focus(); }
       if (!sheet.hidden) { sheetTo(false); menu.focus(); }
     });
   }
