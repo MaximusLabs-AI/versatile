@@ -116,17 +116,27 @@
       p.decode().then(put, () => {});
     };
   }
-  { /* Compare: only prices our own pages give with a date get a picture */
+  { /* Compare: every provider has its own price and bar. A link that names no provider keeps the last one shown */
     const all = $$("[data-rival]", megas[1]);
-    sets[1].show = (a) => { const n = a.dataset.rivalIs || "deel"; all.forEach((d) => { const on = d.dataset.rival === n; if (on && !d.classList.contains("is-on")) fade(d); d.classList.toggle("is-on", on); }); };
+    sets[1].show = (a) => { const n = a.dataset.rivalIs; if (!n) return; all.forEach((d) => { const on = d.dataset.rival === n; if (on && !d.classList.contains("is-on")) fade(d); d.classList.toggle("is-on", on); }); };
   }
   { /* Solutions: a working hour there, and the same moment in India, worked out for today so summer time is always right */
     const box = $(".mega__clocks", megas[2]), times = $(".mega__times", box), there = $("[data-there]", box), city = $("[data-city]", box), india = $("[data-india]", box);
     const local = (ms, zone) => { const o = {}; new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(ms).forEach((p) => (o[p.type] = +p.value)); return Date.UTC(o.year, o.month - 1, o.day, o.hour, o.minute); };
     const say = (ms) => { const d = new Date(ms), h = d.getUTCHours(); return `${h % 12 || 12}:${String(d.getUTCMinutes()).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`; };
-    sets[2].load = () => fill($(".mega__shot", box));
+    const shot = $(".mega__shot", box); let want = "", ready = false;
+    sets[2].load = () => { if (!ready) { ready = true; new Set(sets[2].links.map((a) => a.dataset.photo).filter(Boolean)).forEach((s) => (new Image().src = s)); } };
+    const photo = (src, slow) => {   /* each photo fades in over the last one, however fast the pointer moves */
+      if (!src || src === want) return; want = src;
+      const p = new Image(760, 396); p.alt = ""; p.src = src;
+      p.decode().then(() => {
+        if (want !== src) return;
+        shot.append(p); const tidy = () => { while (p.isConnected && shot.firstChild !== p) shot.firstChild.remove(); };
+        slow ? fade(p).finished.then(tidy, () => {}) : tidy();
+      }, () => { if (want === src) want = ""; });
+    };
     sets[2].show = (a, slow) => {
-      if (!a.dataset.clock) return;
+      photo(a.dataset.photo, slow); if (!a.dataset.clock) return;
       const [zone, name, hour] = a.dataset.clock.split(","), day = Math.floor(local(Date.now(), zone) / 864e5) * 864e5, wall = day + hour * 36e5;
       let t = wall; for (let i = 0; i < 2; i++) t += wall - local(t, zone);
       const next = [say(wall), name + ", today", say(local(t, "Asia/Kolkata"))]; if (next[1] === city.textContent && next[2] === india.textContent) return;
